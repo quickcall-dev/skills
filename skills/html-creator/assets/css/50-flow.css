@@ -1,0 +1,42 @@
+/* 50-flow.css — <hc-flow> flowcharts. Font sizes here must match T_SIZE / S_SIZE /
+   E_SIZE / G_SIZE in scripts/hc/flow.py (boxes are measured at build time). */
+
+/* Oversized diagrams scroll inside the figure instead of shrinking text below ~12px. */
+.hc-flow .viz,.hc-flow .viz-lg,.hc-flow .viz-dual>.viz-sm{justify-content:flex-start}
+.hc-flow-svg{margin-inline:auto;flex:0 0 auto}
+.hc-flow{position:relative}
+
+.hc-flow-svg .hc-node{stroke-width:1.3}
+.hc-flow-svg .hc-node-text{font-size:14px;font-weight:500;fill:var(--fg)}
+.hc-flow-svg .hc-node-text.is-strong{font-weight:600}
+.hc-flow-svg .hc-node-sub{font-size:12px;fill:var(--fg-muted)}
+.hc-flow-node--ghost .hc-node-text,.hc-flow-node--muted .hc-node-text{fill:var(--fg-muted)}
+.hc-flow-node--accent .hc-node-text{fill:var(--accent-strong,var(--accent))}
+
+/* secondary strokes inside shapes (cylinder rim, subroutine bars) follow the node stroke */
+.hc-flow-detail{fill:none;stroke:var(--line-strong);stroke-width:1.3}
+.hc-flow-node--accent .hc-flow-detail{stroke:var(--accent)}
+.hc-flow-node--good .hc-flow-detail{stroke:var(--good)}
+.hc-flow-node--warn .hc-flow-detail{stroke:var(--warn)}
+.hc-flow-node--bad .hc-flow-detail{stroke:var(--bad)}
+.hc-flow-node--muted .hc-flow-detail{stroke:var(--line)}
+
+.hc-flow-svg .hc-edge{stroke-width:1.5}
+.hc-flow-svg .hc-edge--thick{stroke-width:2.6}
+.hc-flow-svg .hc-flow-back{stroke:var(--accent)}
+.hc-flow-svg .hc-edge-label{font-size:12px;fill:var(--fg-muted)}
+.hc-flow-svg .hc-edge-label-bg{fill:var(--bg-raised);stroke:var(--line);stroke-width:1}
+.hc-flow-svg .hc-group{fill:var(--bg-sunken);fill-opacity:.55;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:5 4}
+.hc-flow-svg .hc-group-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--fg-muted);paint-order:stroke;stroke:var(--bg-sunken);stroke-width:4px;stroke-linejoin:round}
+
+/* markers: arrow fill comes from .hc-arrow in 40-viz-common.css */
+.hc-flow-mk-o circle{fill:var(--bg-raised);stroke:var(--fg-subtle);stroke-width:1.5}
+.hc-flow-mk-x path{fill:none;stroke:var(--fg-subtle);stroke-width:1.6;stroke-linecap:round}
+
+.hc-flow-fallback{white-space:pre-wrap;font:12px/1.5 var(--font-mono);color:var(--fg-muted)}
+
+@media print{
+  .hc-flow-svg{min-width:0!important}
+  .hc-flow .viz-dual>.viz-lg{display:flex!important}
+  .hc-flow .viz-dual>.viz-sm{display:none!important}
+}

@@ -1,0 +1,213 @@
+/* 52-math.css — MathML typography, <hc-eq> display equations, <hc-algo> pseudocode.
+   Owner: math+algo. Tokens only; no raw colors. */
+
+/* ---- MathML base ---- */
+math{
+  font-family:math,"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",serif;
+  font-size:1.08em;
+  color:inherit;
+}
+math[display="inline"]{
+  /* keep inline math on the prose baseline; never push line height around much */
+  line-height:1;
+  padding:0 .04em;
+}
+math[display="block"]{
+  margin:1.1rem 0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:.2em 0;
+}
+math merror{
+  background:var(--bad-soft);
+  color:var(--bad);
+  outline:1px dashed var(--bad);
+  border-radius:3px;
+  padding:0 .2em;
+}
+math merror mtext{font-family:var(--font-mono);font-size:.8em}
+math .hc-m-boxed{border:1px solid var(--line-strong);padding:.2em .35em;border-radius:3px}
+math .hc-m-cancel{background:linear-gradient(to top right,transparent calc(50% - .6px),currentColor calc(50% - .6px),currentColor calc(50% + .6px),transparent calc(50% + .6px))}
+math mtable.hc-m-multline{width:100%}
+
+/* prose containers may wrap long inline formulas instead of overflowing */
+p math[display="inline"],li math[display="inline"],td math[display="inline"]{max-width:100%}
+
+/* ---- <hc-eq> display equation ---- */
+.hc-eq{
+  --hc-eq-bg:var(--bg);
+  margin:1.6rem 0;
+  position:relative;
+}
+.hc-eq-label{
+  font:650 .74rem/1.3 var(--font-sans);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--fg-subtle);
+  margin:0 0 .35rem;
+}
+.hc-eq-row{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.hc-eq-scroll{
+  flex:1 1 auto;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:.35rem .1rem;
+  border-radius:var(--radius-sm);
+  /* scroll-shadow hint: covers fade in as content scrolls out on either side */
+  background:
+    linear-gradient(to right,var(--hc-eq-bg) 30%,transparent) left center / 2.2rem 100% no-repeat local,
+    linear-gradient(to left,var(--hc-eq-bg) 30%,transparent) right center / 2.2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,color-mix(in srgb,var(--fg) 16%,transparent),transparent) left center / .9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--fg) 16%,transparent),transparent) right center / .9rem 100% no-repeat scroll;
+  scrollbar-width:thin;
+}
+.hc-eq-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hc-eq-scroll>math[display="block"]{
+  margin:0;
+  overflow:visible;
+  /* centered when it fits, starts at the left edge (scrollable) when it does not */
+  width:max-content;
+  min-width:100%;
+  box-sizing:border-box;
+  padding:0 .4rem;
+  font-size:1.1em;
+}
+.hc-eq-num{
+  flex:none;
+  font:500 .95rem/1 var(--font-serif);
+  color:var(--fg-muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.hc-eq:target .hc-eq-scroll,.hc-eq:target .hc-eq-num{color:var(--fg)}
+.hc-eq:target{
+  background:var(--accent-soft);
+  --hc-eq-bg:var(--accent-soft);
+  border-radius:var(--radius);
+  box-shadow:0 0 0 .5rem var(--accent-soft);
+}
+
+/* symbol legend: compact two-column definition list */
+.hc-eq-legend{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap:.15rem 1.6rem;
+  margin:.55rem 0 0;
+  padding:.6rem 0 0;
+  border-top:1px dashed var(--line);
+  font-size:.86rem;
+  line-height:1.45;
+  color:var(--fg-muted);
+}
+.hc-eq-legend>div{
+  display:grid;
+  grid-template-columns:minmax(2.6rem,max-content) 1fr;
+  gap:.6rem;
+  align-items:baseline;
+  min-width:0;
+}
+.hc-eq-legend dt{color:var(--fg);text-align:right;white-space:nowrap}
+.hc-eq-legend dt math{font-size:1.06em}
+.hc-eq-legend dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* equations inside figures/cards sit on the raised surface */
+.fig .hc-eq,.card .hc-eq,.callout .hc-eq{--hc-eq-bg:var(--bg-raised)}
+
+@media (max-width:640px){
+  .hc-eq-row{gap:.5rem}
+  .hc-eq-scroll>math[display="block"]{font-size:1.02em;padding:0 .2rem}
+  .hc-eq-num{font-size:.85rem}
+  .hc-eq-legend>div{grid-template-columns:minmax(2.2rem,max-content) 1fr}
+}
+
+/* ---- <hc-algo> pseudocode ---- */
+.hc-algo{
+  --algo-step:1.4rem;
+  font:400 .92rem/1.6 var(--font-sans);
+  color:var(--fg);
+  text-align:left;
+}
+.hc-algo-head{
+  margin:0 0 .5rem;
+  padding:0 0 .55rem;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  gap:.1rem;
+}
+.hc-algo-head>div{display:grid;grid-template-columns:max-content 1fr;gap:.6rem;align-items:baseline}
+.hc-algo-head dt{font-weight:700;color:var(--fg)}
+.hc-algo-head dd{margin:0;min-width:0;color:var(--fg-muted)}
+.hc-algo-body{list-style:none;margin:0;padding:0}
+.hc-algo-line{
+  display:grid;
+  grid-template-columns:2.1rem 1fr;
+  align-items:start;
+}
+.hc-algo-ln{
+  font:500 .74rem/1 var(--font-mono);
+  color:var(--fg-subtle);
+  text-align:right;
+  padding:.42rem .7rem 0 0;
+  border-right:1px solid var(--line);
+  align-self:stretch;
+  user-select:none;
+}
+.hc-algo-nonum .hc-algo-line{grid-template-columns:0 1fr}
+.hc-algo-nonum .hc-algo-ln{visibility:hidden;padding:0;border:0}
+.hc-algo-code{
+  display:block;
+  min-width:0;
+  overflow-wrap:anywhere;
+  /* indentation + hanging indent for wrapped continuation lines */
+  padding:.08rem 0 .08rem calc(.8rem + var(--lvl,0) * var(--algo-step) + 1.2rem);
+  text-indent:-1.2rem;
+  /* indentation guides: one hairline per level, continuous across rows */
+  background-image:repeating-linear-gradient(to right,
+    transparent 0 calc(var(--algo-step) * .35),
+    var(--line-strong) calc(var(--algo-step) * .35) calc(var(--algo-step) * .35 + 1px),
+    transparent calc(var(--algo-step) * .35 + 1px) var(--algo-step));
+  background-size:calc(var(--lvl,0) * var(--algo-step)) 100%;
+  background-position:.8rem 0;
+  background-repeat:no-repeat;
+}
+.hc-algo-code math{font-size:1.04em;text-indent:0}
+.hc-algo-kw{font-weight:700;color:var(--fg)}
+.hc-algo-call{
+  font-variant:small-caps;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--accent-strong);
+}
+.hc-algo-var{font-family:var(--font-serif);font-style:italic}
+.hc-algo-var sub{font-size:.8em;font-style:italic;line-height:0}
+.hc-algo-var sub.hc-algo-word{font-style:normal}
+.hc-algo-id{font-family:var(--font-mono);font-size:.88em}
+.hc-algo-str{font-family:var(--font-mono);font-size:.88em;color:var(--good)}
+.hc-algo-op{color:var(--fg-muted);padding:0 .15em}
+.hc-algo-cm{color:var(--fg-subtle);font-style:italic}
+.hc-algo-cm math{font-style:normal}
+.hc-algo-line:hover .hc-algo-code{background-color:var(--bg-sunken)}
+
+@media (max-width:640px){
+  .hc-algo{--algo-step:1rem;font-size:.86rem}
+  .hc-algo-line{grid-template-columns:1.6rem 1fr}
+  .hc-algo-ln{padding-right:.45rem}
+  .hc-algo-head>div{grid-template-columns:1fr;gap:0}
+}
+
+@media print{
+  .hc-eq-scroll{overflow:visible;background:none}
+  .hc-eq-scroll>math[display="block"]{width:auto;min-width:0}
+  .hc-eq{break-inside:avoid}
+  .hc-eq:target{background:none;box-shadow:none}
+  .hc-algo-line{break-inside:avoid}
+  .hc-algo-line:hover .hc-algo-code{background-color:transparent}
+  .hc-algo-call{color:inherit}
+}

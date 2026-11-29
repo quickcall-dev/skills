@@ -1,0 +1,66 @@
+/* 00-tokens.css — shared design tokens. Every other file reads these.
+   Owner: integration. Directive CSS must use tokens, never raw colors.
+   Theme: light by default, dark via prefers-color-scheme unless the
+   document forces one with <html data-theme="light|dark">. */
+:root{
+  color-scheme:light;
+  --bg:#fbfaf7;            /* page ground: warm paper */
+  --bg-raised:#ffffff;     /* cards, figures, tables */
+  --bg-sunken:#f2f0ea;     /* wells, code inline, table head */
+  --fg:#17181c;            /* body text */
+  --fg-muted:#4f5560;      /* secondary text, captions */
+  --fg-subtle:#676d77;     /* tertiary: axis ticks, meta (AA on bg, sunken, raised) */
+  --line:#e3e0d8;          /* hairlines */
+  --line-strong:#c9c5ba;   /* emphasized borders, axes */
+  --accent:#2f5bd3;        /* links, primary emphasis */
+  --accent-strong:#1e40a8;
+  --accent-soft:#e7edfc;
+  --good:#1d7a4f; --good-soft:#e2f3ea;
+  --warn:#a35a00; --warn-soft:#fbefdc;
+  --bad:#b4322c;  --bad-soft:#fbe6e4;
+  --info:#286a8a; --info-soft:#e1f0f6;
+  /* categorical series: ordered for adjacent contrast, CVD-tested pairs */
+  --c1:#2f5bd3; --c2:#e07b39; --c3:#2a9d8f; --c4:#c2417a;
+  --c5:#7a5cc7; --c6:#8a9a2b; --c7:#3f8fd1; --c8:#9c6b4e;
+  --code-bg:#14171f; --code-fg:#e6e9ef; --code-muted:#8b93a3;
+  --font-sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,"Palatino Linotype",Palatino,Georgia,serif;
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --radius:10px; --radius-sm:6px;
+  --shadow:0 1px 2px rgba(20,20,30,.04),0 4px 14px rgba(20,20,30,.05);
+  --measure:68ch;          /* prose column */
+  --wide:1080px;           /* wide figures */
+  --nav-h:56px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111317; --bg-raised:#181b21; --bg-sunken:#0c0e11;
+    --fg:#e8e9ec; --fg-muted:#a9aeb8; --fg-subtle:#868c97;
+    --line:#2a2e36; --line-strong:#3c414b;
+    --accent:#7aa2ff; --accent-strong:#a5c0ff; --accent-soft:#1c2740;
+    --good:#4cc38a; --good-soft:#15291f;
+    --warn:#f0a845; --warn-soft:#2e2312;
+    --bad:#ff7a70; --bad-soft:#331a18;
+    --info:#5fb6dd; --info-soft:#132730;
+    --c1:#7aa2ff; --c2:#f29a5c; --c3:#4cc3b4; --c4:#ec6fa6;
+    --c5:#a58cf0; --c6:#b5c64c; --c7:#6cb8f5; --c8:#c9957a;
+    --code-bg:#0b0d10; --code-fg:#e6e9ef; --code-muted:#7d8596;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111317; --bg-raised:#181b21; --bg-sunken:#0c0e11;
+  --fg:#e8e9ec; --fg-muted:#a9aeb8; --fg-subtle:#868c97;
+  --line:#2a2e36; --line-strong:#3c414b;
+  --accent:#7aa2ff; --accent-strong:#a5c0ff; --accent-soft:#1c2740;
+  --good:#4cc38a; --good-soft:#15291f;
+  --warn:#f0a845; --warn-soft:#2e2312;
+  --bad:#ff7a70; --bad-soft:#331a18;
+  --info:#5fb6dd; --info-soft:#132730;
+  --c1:#7aa2ff; --c2:#f29a5c; --c3:#4cc3b4; --c4:#ec6fa6;
+  --c5:#a58cf0; --c6:#b5c64c; --c7:#6cb8f5; --c8:#c9957a;
+  --code-bg:#0b0d10; --code-fg:#e6e9ef; --code-muted:#7d8596;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+}

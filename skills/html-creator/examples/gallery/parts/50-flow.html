@@ -1,0 +1,86 @@
+<section>
+<h2 id="flow">Flowcharts with <code>&lt;hc-flow&gt;</code></h2>
+
+<p>Write the graph in a Mermaid-style text body; the builder lays it out at build time and emits static SVG. Layered auto-layout keeps chains straight, centers parents over children, routes long edges between nodes and draws feedback edges as loops around the outside. Wide left-to-right diagrams switch to a top-to-bottom layout on phones, so the text stays readable.</p>
+
+<h3 id="flow-stack">Layered architecture with a convergence loop</h3>
+
+<p>Use <code>A[Title | sub text]</code> for a second muted line, <code>&amp;</code> to fan out and in, and <code>-.-&gt;</code> for the feedback edge. The cycle is detected automatically and routed as a loop.</p>
+
+<hc-flow dir="TB" title="G-SED four-layer architecture" caption="L4 sends the policy back to L3 until the equilibrium gap is below tolerance.">
+L1[Population synthesis | L1 · census-calibrated agents]:::accent
+L1 --> L2[Behavioral inference | L2 · choose elicitation mode]
+L2 -->|interactive| G([Game mode])
+L2 -->|stated| S([Survey mode])
+G & S --> L3[Closed-loop policy iteration | L3 · leader–follower update]
+L3 --> L4{Converged?}
+L4 -.->|not converged| L3
+L4 -->|converged| OUT[(Policy + calibrated beliefs)]
+class OUT good
+</hc-flow>
+
+<h3 id="flow-pipeline">Pipeline with a decision and a repair loop</h3>
+
+<hc-flow dir="LR" title="Ingestion pipeline" caption="Left-to-right on wide screens; re-laid out top-to-bottom below 640&nbsp;px.">
+SRC[(Raw survey export)] --> PARSE[Parse + normalize]
+PARSE --> CHECK{Schema valid?}
+CHECK -->|yes| LOAD[Load to warehouse]
+CHECK -->|no| FIX[Repair rows | rules + manual review]:::warn
+FIX -.->|retry| CHECK
+LOAD ==> DASH([Dashboards])
+</hc-flow>
+
+<h3 id="flow-fan">Fan-out and fan-in</h3>
+
+<hc-flow dir="TB" title="Parallel evaluation" width="prose">
+P[Candidate policy] --> A1[Equity audit] & A2[Cost model] & A3[Behavioral sim]
+A1 & A2 & A3 --> M{{Merge scores}}
+M --> R([Ranked report])
+</hc-flow>
+
+<h3 id="flow-groups">Groups for phases</h3>
+
+<p><code>group ID "Label": A B C</code> draws a box around its members (Mermaid <code>subgraph … end</code> works too). Members stay contiguous and other nodes are pushed outside the box.</p>
+
+<hc-flow dir="LR" title="Offline training, online serving">
+group T "Offline training": D1 D2 D3
+group S "Online serving": API CACHE MODEL
+D1[(Event logs)] --> D2[Feature build] --> D3[[Train + validate]]
+D3 -->|publish| MODEL[Model registry]
+API([Request]) --> CACHE{Cache hit?}
+CACHE -->|miss| MODEL
+CACHE -->|hit| OUT[Response]
+MODEL --> OUT
+</hc-flow>
+
+<h3 id="flow-dag">A larger DAG</h3>
+
+<p>Fifteen nodes is a practical ceiling for one figure. Long edges get routed through the gaps between nodes rather than across them.</p>
+
+<hc-flow dir="TB" title="Study workflow" caption="Fifteen steps. The edge from pre-registration to the draft skips six layers and runs in its own lane.">
+Q[Research question] --> LIT[Literature review] & PRO[Protocol draft]
+LIT --> HYP[Hypotheses]
+PRO --> ETH{Ethics approval}
+HYP --> PRO
+ETH -->|approved| REC[Recruit sample]
+ETH -.->|revise| PRO
+REC --> PIL[Pilot study] --> MAIN[Main survey]
+MAIN --> CLEAN[Clean data] --> EST[Estimate model]
+EST --> ROB[Robustness checks] & VIS[Figures]
+ROB & VIS --> DRAFT[Draft paper]
+PRO --> REP[Pre-registration]
+REP --> DRAFT
+DRAFT --> REV([Peer review])
+</hc-flow>
+
+<h3 id="flow-shapes">Shape and edge vocabulary</h3>
+
+<hc-flow dir="LR" title="Shapes and edges" mobile="TB">
+A[Rect] --> B(Rounded) --- C([Stadium])
+D{Decision} -.-> E((Circle)) ==> F[(Database)]
+G{{Hexagon}} --o H[[Subroutine]] -- labelled --> I>Flag]
+class E accent
+class H muted
+class I ghost
+</hc-flow>
+</section>

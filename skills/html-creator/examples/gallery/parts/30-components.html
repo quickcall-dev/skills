@@ -1,0 +1,246 @@
+<h2 id="reading-components">Reading components</h2>
+<p class="section-lead">These components carry the argument of a research document: what it claims, how strong the evidence is, what the terms mean, and what is still open. Each one reads correctly without JavaScript and prints cleanly.</p>
+
+<h3>Abstract</h3>
+<div class="abstract">
+  <span class="abstract-title">Abstract</span>
+  <p>Policy makers need safe testbeds to evaluate interventions before deployment. Physical simulators optimize rules against simple, fixed utility functions; survey platforms model realistic populations but have no closed-loop feedback. <strong>Grounded Social Environment Design (G-SED)</strong> joins the two: attribute-conditioned LLM agents act inside a Stackelberg Markov game that adapts across physical actions and attitudes.</p>
+  <p>A fine-tuned cognitive engine, ACSA-F, supplies the agent decisions. It is trained in three stages: supervised fine-tuning, Oracle chain-of-thought, and preference optimization by persona swapping.</p>
+  <p class="keywords"><strong>Keywords:</strong> mechanism design, LLM agents, Stackelberg games, synthetic populations, Lucas critique</p>
+</div>
+
+<h3>Key takeaways</h3>
+<span class="key-takeaways-title">Key takeaways</span>
+<ol class="key-takeaways">
+  <li><strong>The policy loop is closed.</strong> Agent actions change the environment, and the planner reacts to the aggregate result in the next iteration.</li>
+  <li><strong>Agents keep their demographic variance.</strong> Contrastive persona swapping stops the model from drifting to an average assistant profile.</li>
+  <li><strong>Realism is measured, not asserted.</strong> RADIUS compares agent answers with held-out human answers on rank agreement, rank correlation, and distribution distance.</li>
+</ol>
+
+<h3>Stat grid</h3>
+<p>Use a stat grid for the three or four numbers the reader must remember. Give each number a label and one line of context. A delta shows direction against a stated baseline.</p>
+<div class="stat-grid cols-3">
+  <div class="stat"><span class="stat-value">0.72</span><span class="stat-label">Top-rank agreement target</span><span class="delta up">+0.09 vs. base model</span></div>
+  <div class="stat"><span class="stat-value">0.68</span><span class="stat-label">Rank correlation target</span><span class="delta up">+0.11 vs. base model</span></div>
+  <div class="stat"><span class="stat-value">1.10<span class="unit">&times; EB</span></span><span class="stat-label">Wasserstein-1 ceiling</span><span class="stat-note">Within 10% of the human-to-human noise floor.</span></div>
+</div>
+
+<h3>Callouts</h3>
+<p>Callouts hold one idea that the reader must not miss. Use the variant that names the kind of attention you ask for. Do not stack more than two in a row.</p>
+<div class="callout note"><span class="callout-label">Note</span><p>Game Mode computes expected outcomes from closed-form games or stochastic rollouts. Survey Mode queries ACSA-F for JSON-wrapped Likert answers.</p></div>
+<div class="callout insight"><span class="callout-label">Insight</span><p>The belief update has a memory term. With decay rate \(\lambda_i\) near 1, an agent returns to its initial belief, so a short enforcement campaign has no lasting effect.</p></div>
+<div class="callout warn"><span class="callout-label">Caution</span><p>Teacher-model traces can mention attributes the persona does not have. The keyword-grounding gate drops these traces before training.</p></div>
+<div class="callout danger"><span class="callout-label">Risk</span><p>If the planner sees only population means, it can approve a policy that harms a small subgroup. Always brief the planner with stratified distributions.</p></div>
+<div class="callout question"><span class="callout-label">Open question</span><p>Does a policy that converges in simulation keep its effect when the real population learns the policy rule? This is the Lucas critique in a new form.</p></div>
+<blockquote class="callout quote" data-page="5">
+  <p>Standard fine-tuning often suffers from cross-persona contamination, where distinct personas drift toward a centrist profile.</p>
+  <cite>Pop-Sim.pdf, Section IV-C</cite>
+</blockquote>
+
+<h3>Pull quote</h3>
+<blockquote class="pullquote">
+  <p>An automated policy loop cannot reach structural realism without a cognitive engine that is tuned for the population it simulates.</p>
+  <footer>Paraphrase of the proposal&rsquo;s central argument</footer>
+</blockquote>
+
+<h3>Claim, evidence, confidence</h3>
+<p>A claim card separates what the source asserts from the support it gives and from your judgment of that support. Use it in reviews and literature notes.</p>
+<div class="claim">
+  <div class="claim-head"><p class="claim-text">Persona-swapped DPO increases the distance between subgroup answer distributions.</p><span class="confidence medium">Medium confidence</span></div>
+  <dl class="claim-body">
+    <div class="claim-part"><dt>Evidence</dt><dd>The proposal motivates the method with documented contamination in base models <hc-cite ref="4"></hc-cite>. It reports no ablation yet.</dd></div>
+    <div class="claim-part"><dt>Method</dt><dd>Preferred answer from persona \(P_a\), dispreferred answer from a distant persona \(P_b\). Objective in Eq. 7.</dd></div>
+    <div class="claim-part"><dt>What would change it</dt><dd><strong>An ablation</strong> that compares RADIUS scores with and without the DPO stage.</dd></div>
+  </dl>
+</div>
+
+<h3>Comparison</h3>
+<p>Compare approaches column by column when the reader must choose between them. Highlight the column the document argues for, and end each column with a one-line verdict.</p>
+<div class="compare wide">
+  <div class="compare-col">
+    <h4>Physical simulators</h4>
+    <p class="compare-sub">AI Economist, SWM-AP, ADAGE</p>
+    <ul>
+      <li class="yes">Closed-loop rule optimization</li>
+      <li class="yes">Scales to many agents</li>
+      <li class="no">Fixed, idealized utility functions</li>
+      <li class="no">No attitudes or opinions</li>
+    </ul>
+    <p class="compare-verdict"><strong>Verdict:</strong> good optimizer, unrealistic people.</p>
+  </div>
+  <div class="compare-col">
+    <h4>Survey models</h4>
+    <p class="compare-sub">SubPOP, SocSci210 fine-tunes</p>
+    <ul>
+      <li class="yes">Demographically aligned answers</li>
+      <li class="part">Opinion only, no actions</li>
+      <li class="no">No environment feedback</li>
+      <li class="no">Static, one-shot evaluation</li>
+    </ul>
+    <p class="compare-verdict"><strong>Verdict:</strong> realistic people, no dynamics.</p>
+  </div>
+  <div class="compare-col is-featured">
+    <h4>G-SED</h4>
+    <p class="compare-sub">This proposal</p>
+    <ul>
+      <li class="yes">Closed loop across actions and attitudes</li>
+      <li class="yes">Attribute-conditioned agents</li>
+      <li class="yes">Measured against human data</li>
+      <li class="part">Compute cost per iteration</li>
+    </ul>
+    <p class="compare-verdict"><strong>Verdict:</strong> joins both tracks; cost is the open risk.</p>
+  </div>
+</div>
+
+<p>The same marks work inside a table when there are more rows than a column layout can hold.</p>
+<div class="table-wrap sticky-first wide" style="--table-min:640px">
+  <table>
+    <thead><tr><th>Capability</th><th class="center">Physical</th><th class="center">Survey</th><th class="center">G-SED</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Closed-loop policy update</th><td class="center"><span class="mark yes">Yes</span></td><td class="center"><span class="mark no">No</span></td><td class="center"><span class="mark yes">Yes</span></td><td>Planner reads a briefing each iteration</td></tr>
+      <tr><th scope="row">Subgroup variance</th><td class="center"><span class="mark no">No</span></td><td class="center"><span class="mark yes">Yes</span></td><td class="center"><span class="mark yes">Yes</span></td><td>Stratified by age, SVO, region</td></tr>
+      <tr><th scope="row">Belief dynamics</th><td class="center"><span class="mark part">Partial</span></td><td class="center"><span class="mark no">No</span></td><td class="center"><span class="mark yes">Yes</span></td><td>Eq. 3 and Eq. 4 with memory decay</td></tr>
+      <tr><th scope="row">Benchmark against humans</th><td class="center"><span class="mark no">No</span></td><td class="center"><span class="mark yes">Yes</span></td><td class="center"><span class="mark yes">Yes</span></td><td>RADIUS suite on held-out split</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Pros and cons</h3>
+<div class="pros-cons">
+  <div class="pros"><h4>Local open model</h4><ul><li>No per-call token limits for large populations</li><li>Weights can be fine-tuned and audited</li><li>Runs inside a data boundary</li></ul></div>
+  <div class="cons"><h4>Costs</h4><ul><li>14B-parameter inference needs GPUs for every iteration</li><li>Training data licenses limit release</li><li>Teacher traces add a second model dependency</li></ul></div>
+</div>
+
+<h3>Cards</h3>
+<p>Cards suit a small set of parallel items that each need a title, a short body, and a footer fact. Here: the three fine-tuning stages of ACSA-F.</p>
+<div class="cards cols-3">
+  <article class="card"><span class="card-kicker">Stage 1</span><h4 class="card-title">Supervised fine-tuning</h4><div class="card-body"><p>Persona, question, and choice triples from SocSci210 and SubPOP align the model with joint answer distributions.</p></div><div class="card-foot"><span>Loss: cross-entropy, Eq. 6</span></div></article>
+  <article class="card"><span class="card-kicker">Stage 2</span><h4 class="card-title">Oracle chain-of-thought</h4><div class="card-body"><p>Reasoning traces in <code>&lt;think&gt;</code> tags precede each choice. A grounding gate filters traces against the persona.</p></div><div class="card-foot"><span>Source: human and teacher traces</span></div></article>
+  <article class="card accent"><span class="card-kicker">Stage 3</span><h4 class="card-title">Persona-swap DPO</h4><div class="card-body"><p>Contrastive pairs push answers of distant personas apart and stop drift to an average profile.</p></div><div class="card-foot"><span class="badge accent">Novel</span><span>Eq. 7</span></div></article>
+</div>
+
+<h3>Glossary</h3>
+<dl class="glossary">
+  <div><dt>Stackelberg game <span class="sym">&phi;, &pi;*</span></dt><dd>A leader commits to a policy first; followers then choose their best response to it.</dd></div>
+  <div><dt>Enforcement belief <span class="sym">EB<sub>i</sub></span></dt><dd>An agent&rsquo;s estimate, between 0 and 1, of how likely a violation is detected.</dd></div>
+  <div><dt>Memory decay <span class="sym">&lambda;<sub>i</sub></span></dt><dd>How fast an agent returns to its initial belief after a policy change.</dd></div>
+  <div><dt>SVO</dt><dd>Social value orientation: how much weight a person gives to the outcomes of others <hc-cite ref="12"></hc-cite>.</dd></div>
+  <div><dt>Harm metric <span class="sym">H<sub>t</sub></span></dt><dd>A domain-specific outcome tracked by L4 to decide convergence.</dd></div>
+  <div><dt>Empirical best <span class="sym">EB</span></dt><dd>The human-to-human bootstrap noise floor used as the W<sub>1</sub> reference.</dd></div>
+</dl>
+
+<h3>Key-value spec</h3>
+<dl class="kv">
+  <div><dt>Base model</dt><dd>Qwen-2.5-14B-Instruct</dd></div>
+  <div><dt>Prompt format</dt><dd>ChatML; persona attributes in the system block</dd></div>
+  <div><dt>Output schema</dt><dd><code>BehaviourSchema</code>: reasoning array, ordinal stance index, confidence</dd></div>
+  <div><dt>SFT corpora</dt><dd>SocSci210 (2.9 M responses), SubPOP (70 k subpopulation pairs)</dd></div>
+  <div><dt>Stop rule</dt><dd>\(|H_t - H_{t-1}| &lt; \epsilon\) for \(k\) iterations, budget spent, or \(t = T\)</dd></div>
+</dl>
+
+<h3>Badges and chips</h3>
+<p>Badges mark a state: <span class="badge ok">Pass</span> <span class="badge warn">At risk</span> <span class="badge stop">Blocked</span> <span class="badge info">In review</span> <span class="badge neutral">Draft</span> <span class="badge accent dot">Proposed</span>. Chips list facets or tags.</p>
+<ul class="chips">
+  <li>Transport</li><li>Public health</li><li>Platform governance</li><li><span class="chip accent"><strong>4</strong> layers</span></li><li><span class="chip"><strong>13</strong> references</span></li>
+</ul>
+
+<h3>Sidenotes and margin notes</h3>
+<p>The regulator commits to a policy vector before the agents act, so the agents can respond to it with full knowledge.<hc-note>This order is what makes the game a Stackelberg game rather than a simultaneous-move game. The leader anticipates the followers&rsquo; best responses.</hc-note> Each agent then maximizes its expected discounted reward in the environment that the policy induces. The planner observes the aggregate behavior and updates the policy for the next round, within the budget constraint.<hc-note>The budget term sums cost times intensity over every policy dimension, so a stronger enforcement level must be paid for by weaker effort elsewhere.</hc-note></p>
+<p>Belief updates are multiplicative in the enforcement ratio and additive in the change. Agents with a high detection bias react less to the same change, and memory decay pulls every agent back toward its starting belief.</p>
+<aside class="marginal"><strong>Margin note.</strong> Put a <code>.marginal</code> block right after the paragraph it annotates. On wide screens it sits in the margin; on narrow screens it follows the paragraph.</aside>
+
+<h3>Figure pair</h3>
+<div class="figure-pair wide">
+  <figure>
+    <div class="pair-media"><svg class="hc-svg" viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="Survey mode: one question in, one Likert answer out" style="--svg-w:280px">
+      <rect class="hc-node" x="10" y="50" width="100" height="50" rx="8"/><text class="hc-node-text" x="60" y="75" text-anchor="middle" dominant-baseline="central">Persona + Q</text>
+      <path class="hc-edge" d="M112 75 H166"/><path d="M160 70 L168 75 L160 80 z" fill="var(--fg-subtle)"/>
+      <rect class="hc-node hc-node--accent" x="170" y="50" width="100" height="50" rx="8"/><text class="hc-node-text" x="220" y="75" text-anchor="middle" dominant-baseline="central">Likert 1&ndash;5</text>
+    </svg></div>
+    <figcaption><b>Survey Mode.</b> One question, one structured answer. No feedback.</figcaption>
+  </figure>
+  <figure>
+    <div class="pair-media"><svg class="hc-svg" viewBox="0 0 280 150" width="280" height="150" role="img" aria-label="Game mode: policy, agent actions and environment form a loop" style="--svg-w:280px">
+      <rect class="hc-node hc-node--accent" x="90" y="10" width="100" height="40" rx="8"/><text class="hc-node-text" x="140" y="30" text-anchor="middle" dominant-baseline="central">Policy &phi;</text>
+      <rect class="hc-node" x="10" y="98" width="100" height="40" rx="8"/><text class="hc-node-text" x="60" y="118" text-anchor="middle" dominant-baseline="central">Agents</text>
+      <rect class="hc-node hc-node--good" x="170" y="98" width="100" height="40" rx="8"/><text class="hc-node-text" x="220" y="118" text-anchor="middle" dominant-baseline="central">Environment</text>
+      <path class="hc-edge" d="M100 52 L70 94"/><path class="hc-edge" d="M112 118 H166"/><path class="hc-edge hc-edge--dashed" d="M210 96 L180 52"/>
+    </svg></div>
+    <figcaption><b>Game Mode.</b> Actions change the environment; the planner reacts.</figcaption>
+  </figure>
+</div>
+
+<h3>Figure widths</h3>
+<p>Every directive figure shares the same chrome: a title bar, an <em>Expand</em> button added by the script, a numbered caption, and a text alternative. The width attribute picks the track. This one is <code>prose</code>, so it stays in the text column.</p>
+<figure class="fig fig-prose fig-kind-figure" id="fig-demo-prose" data-alt="Four G-SED layers stacked from population synthesis to mechanism design">
+  <div class="fig-bar"><span class="fig-title">The four G-SED layers</span><span class="fig-actions"></span></div>
+  <div class="fig-body"><div class="viz"><svg class="hc-svg" viewBox="0 0 340 200" width="340" height="200" role="img" aria-label="Four layers L1 to L4" style="--svg-w:340px">
+    <rect class="hc-node" x="10" y="8" width="320" height="40" rx="8"/><text class="hc-node-text" x="170" y="28" text-anchor="middle" dominant-baseline="central">L1 &middot; Population synthesis</text>
+    <rect class="hc-node hc-node--accent" x="10" y="56" width="320" height="40" rx="8"/><text class="hc-node-text" x="170" y="76" text-anchor="middle" dominant-baseline="central">L2 &middot; Behavioral inference (ACSA-F)</text>
+    <rect class="hc-node" x="10" y="104" width="320" height="40" rx="8"/><text class="hc-node-text" x="170" y="124" text-anchor="middle" dominant-baseline="central">L3 &middot; Closed-loop policy iteration</text>
+    <rect class="hc-node hc-node--good" x="10" y="152" width="320" height="40" rx="8"/><text class="hc-node-text" x="170" y="172" text-anchor="middle" dominant-baseline="central">L4 &middot; Convergence-governed mechanism design</text>
+  </svg></div></div>
+  <figcaption><span class="fig-num">Figure A</span> Each layer has a typed input and output. L4 decides when the loop stops.</figcaption>
+</figure>
+
+<h3>Tables</h3>
+<p>Plain tables get sans figures, tabular numbers, and a quiet header. Wrap them in <code>.table-wrap</code> so they scroll inside their frame on a phone. Add <code>.num</code> to numeric columns.</p>
+<div class="table-wrap zebra">
+  <table>
+    <caption>Table 1. RADIUS targets on the held-out split</caption>
+    <thead><tr><th>Metric</th><th>Measures</th><th class="num">Target</th><th class="num">Base model</th></tr></thead>
+    <tbody>
+      <tr><td>Top-rank agreement</td><td>Agent modal choice equals human modal choice</td><td class="num">&ge; 0.72</td><td class="num">0.63</td></tr>
+      <tr><td>Rank correlation</td><td>Spearman &rho; between choice rankings</td><td class="num">&ge; 0.68</td><td class="num">0.57</td></tr>
+      <tr><td>Wasserstein-1</td><td>Distance between ordinal answer distributions</td><td class="num">&le; 1.10 &times; EB</td><td class="num">1.42 &times; EB</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="table-note">Base-model values are illustrative placeholders for the gallery, not results from the proposal.</p>
+
+<h3>Code</h3>
+<p>Code blocks are dark, keep their whitespace, and get a copy button. Set <code>data-lang</code> to label the language.</p>
+<pre data-lang="json"><code>{
+  "agent_id": "a-01842",
+  "reasoning": ["Enforcement rose twice in three rounds", "Peers still comply"],
+  "stance_index": 3,
+  "confidence": 0.71
+}</code></pre>
+
+<h3>Checklist</h3>
+<ul class="checklist">
+  <li class="done">Merge SocSci210 and SubPOP into ChatML records</li>
+  <li class="done">Keyword-grounding gate for teacher traces</li>
+  <li>Persona distance threshold for DPO pairs <span class="badge warn">Needs value</span></li>
+  <li class="blocked">Release fine-tuned weights <span class="badge stop">License</span></li>
+</ul>
+
+<h3>Open questions</h3>
+<span class="question-list-title">Open questions</span>
+<ol class="question-list">
+  <li><strong>How large must the population be for stable subgroup estimates?</strong>The proposal does not fix N. Small strata such as rural, older, high-SVO agents may need oversampling.<div class="q-meta"><span class="badge neutral">L1</span><span class="badge info">Sampling</span></div></li>
+  <li><strong>Which harm metric fits each validation domain?</strong>Transport, public health, and platform governance need different H<sub>t</sub> definitions and tolerances.<div class="q-meta"><span class="badge neutral">L4</span></div></li>
+  <li><strong>Does the planner overfit to the simulator?</strong>A policy tuned to ACSA-F quirks can fail on people. A held-out population would test this.<div class="q-meta"><span class="badge warn">Risk</span></div></li>
+</ol>
+
+<h3>Inline contents</h3>
+<p>Use an inline contents block at the start of a long chapter. The page-level contents list is generated for you, so do not repeat it.</p>
+<nav class="toc-inline" aria-label="Chapter contents">
+  <span class="toc-inline-title">In this chapter</span>
+  <ol>
+    <li><a href="#how-to-use-the-toolkit">How to use the toolkit</a></li>
+    <li><a href="#reading-components">Reading components</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#fig-demo-prose">Figure widths</a></li>
+  </ol>
+</nav>
+
+<h3>Lists, quotes and inline text</h3>
+<p>Prose keeps the browser semantics: <strong>strong</strong>, <em>emphasis</em>, <a href="#references">links</a>, <code>inline code</code>, <kbd>Esc</kbd>, <abbr title="Direct Preference Optimization">DPO</abbr>, small caps for acronyms such as <span class="caps">RADIUS</span>, and <mark>highlighted text</mark>. Citations link to the reference list and show a preview on hover or focus <hc-cite ref="1,2"></hc-cite>.</p>
+<ul>
+  <li>Unordered lists use a muted marker.</li>
+  <li>Nested lists keep the same rhythm.
+    <ul><li>Second level item.</li></ul>
+  </li>
+</ul>
+<blockquote><p>A plain blockquote is quiet: one hairline and muted italic text.</p><footer>Source line</footer></blockquote>

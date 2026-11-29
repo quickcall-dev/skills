@@ -1,0 +1,163 @@
+<section>
+<h2 id="diagrams">Diagrams</h2>
+<p>Five build-time directives draw the shapes research writing keeps needing: who talks to whom (<code>&lt;hc-seq&gt;</code>), loops that feed back (<code>&lt;hc-cycle&gt;</code>), hierarchies (<code>&lt;hc-tree&gt;</code>), positioning maps (<code>&lt;hc-quadrant&gt;</code>) and set overlap (<code>&lt;hc-venn&gt;</code>). Each expands to static SVG themed by CSS variables. Phones get their own layout, so labels stay readable. For general boxes-and-arrows, use <code>&lt;hc-flow&gt;</code>.</p>
+
+<h3 id="diagrams-seq">Sequence diagram</h3>
+<p>Use it when order of messages between actors is the point. Solid arrows are calls, dashed arrows are replies, <code>-x</code> marks a failure. Frames show <code>loop</code>, <code>alt</code>/<code>else</code> and <code>opt</code>.</p>
+<hc-seq title="One policy round in the planner loop" caption="Planner proposes a policy, the simulator returns harm, the critic can veto. Numbered with autonumber.">
+autonumber
+actor R as Researcher
+participant P as LLM planner
+participant S as Simulator
+participant C as Critic
+R->>P: Goal and constraints
+loop each round t
+  P->>+S: Policy φ(t)
+  S->>S: Agents re-infer beliefs
+  S-->>-P: Harm H(t) by stratum
+  alt harm improved
+    P->>C: Propose update
+    C-->>P: Approve
+  else harm worse
+    P-xC: Rollback to φ(t−1)
+  end
+end
+note over P,S: Stops when H(t) is flat for 3 rounds
+opt report requested
+  P-->>R: Briefing and audit trail
+end
+</hc-seq>
+
+<h3 id="diagrams-cycle">Cycle</h3>
+<p>Use it for closed loops where the last step feeds the first. Up to four steps sit on a circle; five to eight sit on a rounded track. On phones the loop becomes a numbered list with a return arrow.</p>
+<hc-cycle title="L3 adaptive loop" center="Closed loop, per round t" caption="The planner never sees raw agent traces, only a per-stratum briefing.">
+Aggregate behavior by stratum | counts, rates and drift per group
+Natural-language briefing | what changed and for whom
+LLM planner updates policy φ(t+1)
+Agents re-infer under new policy | belief update, eq. 3–4
+Measure harm H(t) | RADIUS targets
+class 3 accent
+</hc-cycle>
+
+<hc-cycle title="Build, measure, learn" center="Iterate" caption="A three-step loop on a circle.">
+Build | smallest testable change
+Measure | one primary metric
+Learn | keep, revert or refine
+</hc-cycle>
+
+<h3 id="diagrams-tree">Tree</h3>
+<p>Use it for taxonomies and decompositions. Write an indented list; append <code>{accent}</code> to colour a node. <code>dir="auto"</code> picks top-down unless the tree is too wide. On phones it becomes an indented file-tree list.</p>
+<hc-tree title="Where G-SED sits among social simulators" caption="Grouping by what the simulator models. G-SED spans both branches.">
+Population simulators
+  Mechanistic | physical or economic rules
+    Agent-based economics | AI Economist
+    Mobility models | SWM-AP
+    Multi-agent RL | ADAGE
+  Socio-cognitive | beliefs and language
+    Survey simulators | SubPOP
+    LLM societies | Socrates
+    Closed-loop policy | G-SED {accent}
+</hc-tree>
+
+<hc-tree title="Evaluation plan" dir="LR" caption="Left to right suits deep, narrow hierarchies.">
+RADIUS
+  Fidelity
+    Marginals match census
+    Correlations within 0.05
+  Responsiveness
+    Shock recovery
+  Safety
+    Harm below threshold {good}
+    Red-team pass rate {warn}
+</hc-tree>
+
+<h3 id="diagrams-quadrant">Quadrant</h3>
+<p>Use it to position items on two axes. Quadrants follow the usual convention: <code>q1</code> top-right, <code>q2</code> top-left, <code>q3</code> bottom-left, <code>q4</code> bottom-right. Labels pick the free side of each point and fall back to a leader line.</p>
+<hc-quadrant title="Positioning of prior work" x="Mechanistic/physical ↔ Socio-cognitive" y="Static ↔ Closed-loop adaptive" q1="Adaptive minds" q2="Adaptive mechanics" q3="Static mechanics" q4="Static minds" caption="G-SED is the only system that is both socio-cognitive and closed-loop.">
+AI Economist, 0.16, 0.66
+SWM-AP, 0.24, 0.52
+ADAGE, 0.1, 0.58
+Socrates, 0.8, 0.22
+SubPOP, 0.72, 0.14
+G-SED, 0.7, 0.88, accent
+</hc-quadrant>
+
+<h3 id="diagrams-venn">Venn</h3>
+<p>Use it for two or three overlapping sets. Name sets with <code>A:</code>, <code>B:</code>, <code>C:</code>; text after <code>|</code> fills the set-only region. Overlaps use <code>A&amp;B:</code> and the centre <code>A&amp;B&amp;C:</code>.</p>
+<hc-venn title="What G-SED combines" caption="Three research lines; the proposal lives in the centre.">
+A: Agent-based models | scale, heterogeneity
+B: LLM agents | language, beliefs
+C: Policy optimisation | objectives, control
+A&B: Generative ABMs
+A&C: Mechanism design
+B&C: LLM planners
+A&B&C: G-SED
+</hc-venn>
+
+<hc-venn title="Two-set overlap" caption="Two sets read best with short region text.">
+A: Survey data | stated preferences
+B: Behavioral logs | revealed choices
+A&B: Calibration targets
+</hc-venn>
+
+<h3 id="diagrams-layers">Layer stack</h3>
+<p>Plain HTML for layered architectures: a tag, a title, one line of description and the layer's inputs and outputs. Add <code>layer-stack--up</code> to draw L1 at the bottom with arrows pointing up.</p>
+<ol class="layer-stack">
+  <li class="layer">
+    <span class="layer-tag">L1</span>
+    <h4 class="layer-title">Synthetic population</h4>
+    <p class="layer-desc">Census-calibrated agents with demographic strata and seeded beliefs.</p>
+    <div class="layer-io"><span class="layer-io-label">In</span><span class="layer-chip">census marginals</span><span class="layer-chip">survey priors</span><span class="layer-io-arrow">→</span><span class="layer-io-label">Out</span><span class="layer-chip layer-chip--out">agents a₁…aₙ</span></div>
+  </li>
+  <li class="layer">
+    <span class="layer-tag">L2</span>
+    <h4 class="layer-title">Belief and behavior engine</h4>
+    <p class="layer-desc">Fine-tuned LLM agents update beliefs (eq. 3–4) and act each step.</p>
+    <div class="layer-io"><span class="layer-io-label">In</span><span class="layer-chip">policy φ(t)</span><span class="layer-io-arrow">→</span><span class="layer-io-label">Out</span><span class="layer-chip layer-chip--out">actions, beliefs</span></div>
+  </li>
+  <li class="layer layer--accent">
+    <span class="layer-tag">L3</span>
+    <h4 class="layer-title">Adaptive planner loop</h4>
+    <p class="layer-desc">Stackelberg leader: briefs on stratum behavior and proposes φ(t+1).</p>
+    <div class="layer-io"><span class="layer-io-label">In</span><span class="layer-chip">briefing</span><span class="layer-chip">harm H(t)</span><span class="layer-io-arrow">→</span><span class="layer-io-label">Out</span><span class="layer-chip layer-chip--out">policy φ(t+1)</span></div>
+  </li>
+  <li class="layer">
+    <span class="layer-tag">L4</span>
+    <h4 class="layer-title">Evaluation and audit</h4>
+    <p class="layer-desc">RADIUS metrics, red-team probes and a human-readable audit trail.</p>
+    <div class="layer-io"><span class="layer-io-label">In</span><span class="layer-chip">trajectories</span><span class="layer-io-arrow">→</span><span class="layer-io-label">Out</span><span class="layer-chip layer-chip--out">scorecard</span></div>
+  </li>
+</ol>
+
+<h3 id="diagrams-spectrum">Spectrum</h3>
+<p>A continuum with two poles. Position markers with <code>style="--at:30%"</code>; labels alternate above and below. On phones the dots are numbered and labels stack as a list.</p>
+<div class="spectrum">
+  <div class="spectrum-poles"><span>Static</span><span>Closed-loop adaptive</span></div>
+  <div class="spectrum-track">
+    <span class="spectrum-band" style="--from:55%;--to:100%"></span>
+    <span class="spectrum-mark" style="--at:8%"><span class="spectrum-label">SubPOP<small>survey replay</small></span></span>
+    <span class="spectrum-mark" style="--at:20%"><span class="spectrum-label">Socrates<small>one-shot debate</small></span></span>
+    <span class="spectrum-mark" style="--at:52%"><span class="spectrum-label">SWM-AP<small>scheduled updates</small></span></span>
+    <span class="spectrum-mark" style="--at:66%"><span class="spectrum-label">AI Economist<small>RL planner</small></span></span>
+    <span class="spectrum-mark spectrum-mark--accent spectrum-mark--above" style="--at:94%"><span class="spectrum-label">G-SED<small>LLM planner in the loop</small></span></span>
+  </div>
+</div>
+
+<h3 id="diagrams-pipeline">Pipeline</h3>
+<p>Numbered stages in a row; wraps to a vertical list below 760&nbsp;px. Add <code>is-accent</code> to highlight a stage.</p>
+<ol class="pipeline">
+  <li><span class="pipeline-title">Pre-train</span><span class="pipeline-desc">General LLM, frozen tokenizer.</span></li>
+  <li><span class="pipeline-title">Persona SFT</span><span class="pipeline-desc">Fit demographic voice (eq. 5).</span></li>
+  <li class="is-accent"><span class="pipeline-title">Belief alignment</span><span class="pipeline-desc">Match survey belief shifts (eq. 6).</span></li>
+  <li><span class="pipeline-title">Behavior RL</span><span class="pipeline-desc">Reward observed choices (eq. 7).</span></li>
+</ol>
+
+<h3 id="diagrams-timeline">Timeline</h3>
+<p>Dated events down a rail. Add <code>timeline--split</code> for a two-sided layout on wide screens; mark items <code>is-done</code>, <code>is-accent</code> or <code>is-future</code>.</p>
+<ol class="timeline timeline--split">
+  <li class="is-done"><time>2020</time><h4 class="timeline-title">AI Economist</h4><p class="timeline-body">RL planner sets taxes for RL agents.</p></li>
+  <li class="is-done"><time>2023</time><h4 class="timeline-title">Generative agents</h4><p class="timeline-body">LLM agents with memory and reflection.</p></li>
+  <li class="is-accent"><time>2025 Q3</time><h4 class="timeline-title">G-SED prototype</h4><p class="timeline-body">Closed loop on a 10k-agent synthetic city.</p></li>
+  <li class="is-future"><time>2026</time><h4 class="timeline-title">Field validation</h4><p class="timeline-body">Compare against a natural policy experiment.</p></li>
+</ol>
+</section>

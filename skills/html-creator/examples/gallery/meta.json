@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "layout": "article",
+  "title": "html-creator component gallery",
+  "description": "Every reading component, figure directive, and layout behavior of the html-creator toolkit, exercised on realistic research content.",
+  "mark": "HC",
+  "brand": "html-creator",
+  "documentKind": "Component gallery",
+  "theme": "auto",
+  "accent": "",
+  "nav": [
+    {"label": "Start", "href": "#how-to-use-the-toolkit"},
+    {"label": "Components", "href": "#reading-components"},
+    {"label": "References", "href": "#references"}
+  ]
+}

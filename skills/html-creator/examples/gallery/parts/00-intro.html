@@ -1,0 +1,45 @@
+<header class="doc-header">
+  <p class="eyebrow"><span>Toolkit reference</span><span>html-creator</span><span>Version 2</span></p>
+  <h1>One offline HTML file for dense research</h1>
+  <p class="dek">This gallery shows every reading component, figure directive, and layout behavior of the toolkit. Each example uses research content from the G-SED proposal, so you can judge the parts at real density.</p>
+  <div class="byline">
+    <div><span class="meta-k">Applies to</span><span class="meta-v">Papers, proposals, long notes</span></div>
+    <div><span class="meta-k">Output</span><span class="meta-v">One <code>.html</code> file, no network</span></div>
+    <div><span class="meta-k">Updated</span><span class="meta-v">29 Nov 2026</span></div>
+    <div class="badges"><span class="badge ok dot">Offline</span><span class="badge info">Responsive</span><span class="badge neutral">Print ready</span></div>
+  </div>
+  <p class="source-line"><strong>Example source:</strong> <span>Pop-Sim.pdf</span><span aria-hidden="true">&middot;</span><span>7 pages</span><span aria-hidden="true">&middot;</span><span>13 references</span></p>
+</header>
+
+<div class="tldr">
+  <span class="tldr-title">In short</span>
+  <p>Write an HTML fragment with plain elements, the CSS components below, and <code>&lt;hc-*&gt;</code> directives. The builder expands the directives to static SVG and MathML, adds the contents list, and inlines all CSS and JavaScript. The result opens from disk on a phone, a laptop, or paper.</p>
+</div>
+
+<div class="stat-grid cols-4">
+  <div class="stat"><span class="stat-value">1<span class="unit">file</span></span><span class="stat-label">Output</span><span class="stat-note">CSS, JS, SVG and math are inline.</span></div>
+  <div class="stat"><span class="stat-value">0</span><span class="stat-label">Network requests</span><span class="stat-note">System fonts only. Works from <code>file://</code>.</span></div>
+  <div class="stat"><span class="stat-value">30+</span><span class="stat-label">Reading components</span><span class="stat-note">All visible. No tabs, no collapsibles.</span></div>
+  <div class="stat"><span class="stat-value">4</span><span class="stat-label">Checked widths</span><span class="stat-note">1440, 1024, 768 and 390 px, light and dark.</span></div>
+</div>
+
+<h2 id="how-to-use-the-toolkit">How to use the toolkit</h2>
+<p class="section-lead">Start from the source text, not from a template. Decide what the reader must take away, then pick the component that carries each idea with the least effort for the reader.</p>
+
+<ol class="steps">
+  <li><strong>Extract the argument</strong><p>List the claims, numbers, definitions, equations, and open questions in the source. Each one maps to one component: a claim card, a stat, a glossary entry, an equation, or a question list.</p></li>
+  <li><strong>Write the fragment</strong><p>Use <code>&lt;h2&gt;</code> for sections and <code>&lt;h3&gt;</code> for subsections. The builder gives each heading an id and builds the contents rail. Keep prose in plain paragraphs; the column width is already set for reading.</p></li>
+  <li><strong>Add figures where they explain</strong><p>Put a flowchart, chart, or diagram directly after the paragraph that introduces it. Figures are wide by default and break out of the text column on large screens.</p></li>
+  <li><strong>Build and check</strong><p>Run the builder, then the browser QA script. Fix every overflow, tiny label, and broken anchor it reports before you share the file.</p></li>
+</ol>
+
+<pre data-lang="shell"><code>uv run --no-project python scripts/create_document.py \
+  --meta document.json --content content.html --out brief.html
+uv run --no-project --with playwright python scripts/qa_browser.py brief.html --dark</code></pre>
+
+<p>The page has three tracks on wide screens: the contents rail on the left, the prose column in the middle, and a margin on the right for sidenotes.<hc-note>On screens narrower than 1200 px the margin folds away. Each sidenote number becomes a button that opens the note under its line.</hc-note> Figures marked <code>wide</code> span the prose column and the margin. Figures marked <code>full</code> span the whole reading area.</p>
+
+<div class="callout tip">
+  <span class="callout-label">Pick the plainest component that works</span>
+  <p>A paragraph with one bold phrase is often better than a card grid. Use a component when it removes reading effort: a comparison the reader would otherwise build in their head, or a number they must remember.</p>
+</div>

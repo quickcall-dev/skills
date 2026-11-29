@@ -1,0 +1,69 @@
+/* 40-viz-common.css — figure chrome + shared SVG vocabulary used by every directive.
+   Class names here are a contract. Change visuals freely; never rename. */
+
+/* ---- figure chrome (Context.figure) ---- */
+.fig{margin:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-raised);overflow:hidden;font-family:var(--font-sans);font-size:1rem;line-height:1.5}
+.fig-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);font-size:.86rem}
+.fig-title{font-weight:650;color:var(--fg)}
+.fig-actions{display:flex;gap:.75rem;align-items:center;white-space:nowrap}
+.fig-actions a,.fig-actions button{font:600 .78rem/1 var(--font-sans);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.fig-body{padding:1.1rem;overflow-x:auto;overscroll-behavior-x:contain}
+.fig figcaption{padding:.65rem .95rem .8rem;border-top:1px solid var(--line);color:var(--fg-muted);font-size:.86rem;line-height:1.5}
+.fig-num{font-weight:700;color:var(--fg);margin-right:.35em}
+
+/* ---- responsive SVG ---- */
+.viz{display:flex;justify-content:center}
+.hc-svg{display:block;width:100%;max-width:var(--svg-w,100%);height:auto;overflow:visible;font-family:var(--font-sans)}
+.viz-dual>.viz-sm{display:none}
+@media (max-width:640px){
+  .viz-dual>.viz-lg{display:none}
+  .viz-dual>.viz-sm{display:flex;justify-content:center;width:100%}
+}
+.viz-lg,.viz-sm{width:100%;display:flex;justify-content:center}
+
+/* ---- shared SVG vocabulary ---- */
+.hc-svg text{fill:var(--fg)}
+.hc-node{fill:var(--bg-raised);stroke:var(--line-strong);stroke-width:1.25}
+.hc-node--accent{fill:var(--accent-soft);stroke:var(--accent)}
+.hc-node--muted{fill:var(--bg-sunken);stroke:var(--line)}
+.hc-node--good{fill:var(--good-soft);stroke:var(--good)}
+.hc-node--warn{fill:var(--warn-soft);stroke:var(--warn)}
+.hc-node--bad{fill:var(--bad-soft);stroke:var(--bad)}
+.hc-node--ghost{fill:none;stroke:var(--line-strong);stroke-dasharray:4 3}
+.hc-node-text{fill:var(--fg);font-size:13px}
+.hc-node-sub{fill:var(--fg-muted);font-size:11.5px}
+.hc-edge{fill:none;stroke:var(--fg-subtle);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.hc-edge--dashed{stroke-dasharray:6 4}
+.hc-edge--dotted{stroke-dasharray:1.5 3.5}
+.hc-edge--thick{stroke-width:2.6;stroke:var(--fg-muted)}
+.hc-edge--accent{stroke:var(--accent)}
+.hc-edge--good{stroke:var(--good)}
+.hc-edge--warn{stroke:var(--warn)}
+.hc-edge--bad{stroke:var(--bad)}
+.hc-arrow path{fill:var(--fg-subtle)}
+.hc-arrow--accent path{fill:var(--accent)}
+.hc-arrow--good path{fill:var(--good)}
+.hc-arrow--warn path{fill:var(--warn)}
+.hc-arrow--bad path{fill:var(--bad)}
+.hc-arrow--thick path{fill:var(--fg-muted)}
+.hc-edge-label{fill:var(--fg-muted);font-size:11.5px}
+.hc-edge-label-bg{fill:var(--bg-raised)}
+.hc-group{fill:var(--bg-sunken);stroke:var(--line);stroke-width:1;stroke-dasharray:none}
+.hc-group-label{fill:var(--fg-muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hc-axis{stroke:var(--line-strong);stroke-width:1;fill:none}
+.hc-grid{stroke:var(--line);stroke-width:1;fill:none}
+.hc-tick{fill:var(--fg-subtle);font-size:11.5px}
+.hc-axis-title{fill:var(--fg-muted);font-size:12px;font-weight:600}
+.hc-s1{--s:var(--c1)}.hc-s2{--s:var(--c2)}.hc-s3{--s:var(--c3)}.hc-s4{--s:var(--c4)}
+.hc-s5{--s:var(--c5)}.hc-s6{--s:var(--c6)}.hc-s7{--s:var(--c7)}.hc-s8{--s:var(--c8)}
+.hc-fill{fill:var(--s,var(--c1))}
+.hc-stroke{stroke:var(--s,var(--c1));fill:none}
+.hc-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:center;margin:.75rem 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--fg-muted)}
+.hc-legend li{display:inline-flex;align-items:center;gap:.4rem}
+.hc-legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--s,var(--c1))}
+
+@media print{
+  .fig{break-inside:avoid;border-color:#bbb}
+  .fig-body{overflow:visible}
+  .fig-actions{display:none}
+}

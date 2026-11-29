@@ -1,0 +1,319 @@
+/* 20-layout.css — reading layout.
+   Topbar (sticky, opaque) + progress hairline.
+   >=1200px  rail (sticky contents) | prose column | sidenote margin
+   768-1199  single prose column, contents in a slide-over sheet (JS) or at page end (no JS)
+   <=640     16px gutters, 17px text
+   The article is a named-line grid. Every direct child sits in the `text` column;
+   `.fig-wide`/`.wide` break out to `wide`, `.fig-full`/`.full` to `full`.
+   Optional <section> wrappers become subgrids so the same rules apply inside. */
+
+:root{
+  --gutter:clamp(16px,4vw,40px);
+  --rail-w:clamp(13rem,16vw,16rem);
+  --margin-gap:2.5rem;
+  --margin-w:clamp(11.5rem,16vw,16.5rem);
+  --bleed:clamp(0px,calc((100vw - var(--measure) - 2 * var(--gutter) - 16px) / 2),4.5rem);
+  --flow:1.15rem;          /* paragraph to paragraph */
+  --flow-block:2.25rem;    /* around figures, tables, callouts */
+  --flow-section:4.5rem;   /* above h2 */
+}
+@media (max-width:640px){
+  :root{--gutter:16px;--flow-block:1.85rem;--flow-section:3.5rem}
+}
+
+/* ---- top bar ---- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  height:var(--nav-h);
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  height:100%;display:flex;align-items:center;gap:1rem;
+  padding:0 var(--gutter);
+  font-family:var(--font-sans);
+}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0;color:var(--fg);text-decoration:none;flex:0 1 auto}
+.brand:hover{color:var(--fg)}
+.brand-mark{
+  flex:none;display:grid;place-items:center;
+  min-width:2rem;height:2rem;padding:0 .4rem;border-radius:var(--radius-sm);
+  background:var(--fg);color:var(--bg);
+  font:700 .7rem/1 var(--font-mono);letter-spacing:.04em;
+}
+.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.brand-name{font-size:.9rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-meta{font-size:.75rem;color:var(--fg-subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav{display:flex;gap:.15rem;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav:empty{display:none}
+.topnav a{
+  padding:.4rem .6rem;border-radius:var(--radius-sm);
+  font-size:.8rem;font-weight:550;color:var(--fg-muted);text-decoration:none;white-space:nowrap;
+}
+.topnav a:hover{color:var(--fg);background:var(--bg-sunken)}
+.topnav a[aria-current]{color:var(--fg);background:var(--bg-sunken)}
+.topbar-tools{display:flex;align-items:center;gap:.4rem;margin-left:auto;flex:none}
+.topnav:not(:empty)+.topbar-tools{margin-left:.5rem}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  height:2.1rem;padding:0 .7rem;border-radius:var(--radius-sm);
+  border:1px solid var(--line);background:var(--bg-raised);color:var(--fg);
+  font:600 .78rem/1 var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s ease,background .15s ease;
+}
+.tool-btn:hover{border-color:var(--line-strong);color:var(--fg);background:var(--bg-sunken)}
+.tool-btn svg{flex:none;color:var(--fg-muted)}
+.theme-btn svg{display:none}
+.theme-btn[data-mode="auto"] .i-auto,.theme-btn[data-mode="light"] .i-light,.theme-btn[data-mode="dark"] .i-dark{display:block}
+.theme-btn:not([data-mode]) .i-auto{display:block}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.progress-bar{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.no-js .progress{display:none}
+
+@media (max-width:1199px){.topnav{display:none}.topnav:not(:empty)+.topbar-tools{margin-left:auto}}
+@media (max-width:640px){
+  .brand-meta{display:none}
+  .theme-label{display:none}
+  .theme-btn{padding:0 .55rem}
+}
+@media (max-width:380px){.contents-btn span{display:none}.contents-btn{padding:0 .55rem}}
+
+/* ---- page shell ---- */
+.page{display:flex;flex-direction:column;min-width:0}
+.rail{order:2}               /* no JS, small screens: contents block after the article */
+.article{order:1;min-width:0}
+
+/* contents rail / block */
+.rail{
+  margin:var(--flow-section) var(--gutter) 3rem;
+  padding:1.25rem 1.25rem 1rem;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-raised);
+  font-family:var(--font-sans);
+}
+.rail-title{font:650 .72rem/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-subtle);margin:0 0 .75rem}
+.rail-top{display:inline-block;margin-top:1rem;font-size:.78rem;font-weight:600;color:var(--fg-subtle);text-decoration:none}
+.rail-top:hover{color:var(--accent)}
+.js .rail{display:none}
+
+/* TOC list (rail, sheet, inline) */
+.toc-list,.toc-list ol{list-style:none;margin:0;padding:0}
+.toc-list li{padding:0;margin:0}
+.toc-list>li+li{margin-top:.1rem}
+.toc-list a{
+  display:block;position:relative;
+  padding:.32rem .6rem .32rem .75rem;border-radius:var(--radius-sm);
+  font:500 .84rem/1.35 var(--font-sans);color:var(--fg-muted);text-decoration:none;
+  transition:color .15s ease,background .15s ease;
+}
+.toc-list a:hover{color:var(--fg);background:var(--bg-sunken)}
+.toc-list ol{margin:.1rem 0 .3rem .75rem;padding-left:.0rem;border-left:1px solid var(--line)}
+.toc-list ol a{font-size:.8rem;padding-top:.24rem;padding-bottom:.24rem;color:var(--fg-subtle)}
+.toc-list a.is-active{color:var(--fg);font-weight:600}
+.toc-list a.is-active::before{
+  content:"";position:absolute;left:0;top:.45rem;bottom:.45rem;width:2px;border-radius:2px;background:var(--accent);
+}
+.toc-list ol a.is-active::before{left:-1px}
+.toc-list a.is-trail{color:var(--fg)}
+
+@media (min-width:1200px){
+  .page{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);align-items:start}
+  .rail,.js .rail{
+    display:block;order:0;
+    position:sticky;top:var(--nav-h);
+    height:calc(100vh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;
+    margin:0;padding:2.5rem 1rem 2rem 1.25rem;
+    border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;
+    scrollbar-width:thin;
+  }
+  .contents-btn{display:none}
+}
+
+/* ---- article grid ---- */
+.article{
+  display:grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter),1fr)
+    [wide-start] var(--bleed)
+    [text-start] minmax(0,var(--measure)) [text-end]
+    var(--bleed) [wide-end]
+    minmax(var(--gutter),1fr) [full-end];
+  padding-bottom:6rem;
+}
+@media (min-width:1200px){
+  :root{
+    --gutter:2.25rem;
+    /* left bleed only: wide figures grow left into spare room, right into the margin */
+    --bleed:clamp(0px,calc(100vw - var(--rail-w) - var(--measure) - var(--margin-gap) - var(--margin-w) - 2 * var(--gutter) - 24px),7rem);
+  }
+  .article{
+    grid-template-columns:
+      [full-start] minmax(var(--gutter),1fr)
+      [wide-start] var(--bleed)
+      [text-start] minmax(0,var(--measure)) [text-end]
+      var(--margin-gap)
+      [margin-start] var(--margin-w) [margin-end wide-end]
+      minmax(var(--gutter),1fr) [full-end];
+  }
+}
+.article>*,.article>section>*{grid-column:text;min-width:0}
+.article>section{grid-column:full;display:grid;grid-template-columns:subgrid;min-width:0}
+@supports not (grid-template-columns:subgrid){
+  .article>section{grid-column:text;display:block}
+}
+:is(.article,.article>section)>:is(.fig-wide,.wide,.figure-pair.wide,.table-wrap.wide){grid-column:wide}
+:is(.article,.article>section)>:is(.fig-full,.full){grid-column:full;margin-inline:var(--gutter)}
+:is(.article,.article>section)>.fig-prose{grid-column:text}
+
+/* ---- vertical rhythm ----
+   Grid items do not collapse margins, so space comes only from margin-top.
+   Base specificity (0,1,1) beats single-class component margins from any module;
+   heading rules (0,1,2) beat the block rules. */
+:is(.article,.article>section)>*{margin-block:0}
+:is(.article,.article>section)>*+*{margin-top:var(--flow)}
+:is(.article,.article>section)>:where(ul,ol,dl,blockquote,pre,.code-wrap),
+:is(.article,.article>section)>:where(ul,ol,dl,blockquote,pre,.code-wrap)+*{margin-top:1.25rem}
+:is(.article,.article>section)>:where(figure,.fig,.table-wrap,table,.callout,.tldr,.key-takeaways,.stat-grid,.cards,.compare,.pros-cons,.glossary,.def-list,.kv,.steps,.claim,.figure-pair,.refs,.abstract,.question-list,.checklist,.toc-inline,.pullquote,.math-block,.hc-eq,.hc-algo,.algo,.layer-stack,.spectrum,.pipeline,.hc-chart,div),
+:is(.article,.article>section)>:where(figure,.fig,.table-wrap,table,.callout,.tldr,.key-takeaways,.stat-grid,.cards,.compare,.pros-cons,.glossary,.def-list,.kv,.steps,.claim,.figure-pair,.refs,.abstract,.question-list,.checklist,.toc-inline,.pullquote,.math-block,.hc-eq,.hc-algo,.algo,.layer-stack,.spectrum,.pipeline,.hc-chart,div)+*{margin-top:var(--flow-block)}
+:is(.article,.article>section)>:where(.key-takeaways-title,.question-list-title,.refs-title,.list-title)+*{margin-top:.5rem}
+:is(.article,.article>section)>.table-wrap+.table-note{margin-top:.6rem}
+.article>section+*,.article>*+section{margin-top:0}
+
+/* sections: h2 opens a section with a hairline and generous space above */
+:is(.article,.article>section)>h2{
+  margin-top:var(--flow-section);
+  padding-top:1.6rem;
+  border-top:1px solid var(--line);
+  scroll-margin-top:calc(var(--nav-h) + .5rem);
+}
+:is(.article,.article>section)>h2+*{margin-top:1rem}
+:is(.article,.article>section)>h3{margin-top:2.6rem}
+:is(.article,.article>section)>h3+*{margin-top:.6rem}
+:is(.article,.article>section)>h4{margin-top:1.9rem}
+:is(.article,.article>section)>h4+*{margin-top:.4rem}
+.article>.doc-header+h2,.article>.doc-header+section>h2:first-child{margin-top:3rem}
+.article>section:first-child>h2:first-child,.article>h2:first-child{border-top:0;padding-top:0}
+:is(.article,.article>section)>:first-child{margin-top:0}
+.article>section>h2:first-child{margin-top:var(--flow-section)}
+.article>section:first-child>h2:first-child{margin-top:0}
+
+/* tables placed straight in the flow scroll instead of widening the page */
+:is(.article,.article>section)>table{display:block;overflow-x:auto;max-width:100%}
+
+/* ---- sidenotes ----
+   Default (no JS, any width): inline, small, muted.
+   >=1200: notes in top-level paragraphs and list items sit in the right margin,
+   aligned to their line (absolute, static top). JS stacks them to avoid overlap.
+   Narrow with JS: the number toggles the note open below the line. */
+.sidenote-ref{font:600 max(.7em,11px)/0 var(--font-sans);vertical-align:super;margin-left:.08em}
+.sidenote-ref a{
+  display:inline-block;min-width:1.2em;padding:.15em .12em;margin:-.15em 0;border-radius:4px;
+  text-align:center;text-decoration:none;color:var(--accent);line-height:1;
+}
+.sidenote-ref a:hover,.sidenote-ref a[aria-expanded="true"]{background:var(--accent-soft)}
+.sidenote{
+  font:.82rem/1.5 var(--font-sans);color:var(--fg-muted);font-style:normal;
+}
+.sidenote::before{content:" ("}
+.sidenote::after{content:") "}
+.sidenote-num{font-weight:700;color:var(--fg);margin-right:.2em;font-variant-numeric:tabular-nums}
+.sidenote-num::after{content:"."}
+
+.js .sidenote{display:none}
+.js .sidenote::before,.js .sidenote::after{content:none}
+.js .sidenote.is-open{
+  display:block;margin:.6rem 0 .5rem;padding:.65rem .85rem;
+  border-radius:var(--radius-sm);background:var(--bg-sunken);border:1px solid var(--line);
+  text-indent:0;
+}
+@media (min-width:1200px){
+  :is(.article,.article>section)>:is(p,ul>li,ol>li,.section-lead,blockquote){position:relative}
+  :is(.article,.article>section)>:is(p,ul>li,ol>li,.section-lead,blockquote) .sidenote,
+  .js :is(.article,.article>section)>:is(p,ul>li,ol>li,.section-lead,blockquote) .sidenote{
+    display:block;position:absolute;
+    right:calc(-1 * (var(--margin-gap) + var(--margin-w)));
+    width:var(--margin-w);
+    margin:0;padding:0;border:0;background:none;
+    font-size:.8rem;line-height:1.5;
+    transform:translateY(var(--sn-shift,0px));
+  }
+  :is(.article,.article>section)>blockquote .sidenote{font-style:normal}
+  :is(.article,.article>section)>:is(p,ul>li,ol>li,.section-lead,blockquote) .sidenote::before,
+  :is(.article,.article>section)>:is(p,ul>li,ol>li,.section-lead,blockquote) .sidenote::after{content:none}
+  :is(.article,.article>section)>:is(ul,ol)>li .sidenote{right:calc(-1 * (var(--margin-gap) + var(--margin-w)))}
+}
+
+/* margin note / figure: place it right after the paragraph it annotates */
+.marginal{
+  font:.82rem/1.5 var(--font-sans);color:var(--fg-muted);
+  padding:.1rem 0 .1rem 1rem;border-left:1px solid var(--line-strong);
+}
+.marginal img,.marginal svg{margin-bottom:.4rem}
+.marginal strong{color:var(--fg)}
+@media (min-width:1200px){
+  :is(.article,.article>section)>.marginal{
+    grid-column:margin;align-self:start;
+    padding:0;border:0;font-size:.8rem;
+  }
+  :is(.article,.article>section)>p+.marginal{margin-top:var(--flow)}
+  :is(.article,.article>section)>h2+p+.marginal{margin-top:1rem}
+}
+
+/* ---- contents sheet (JS: <dialog class="sheet">) ---- */
+.sheet{
+  position:fixed;inset:0 0 0 auto;margin:0;
+  width:min(22rem,88vw);max-width:none;height:100%;max-height:none;
+  padding:0;border:0;border-left:1px solid var(--line);
+  background:var(--bg);color:var(--fg);
+  box-shadow:-12px 0 40px rgba(0,0,0,.12);
+  font-family:var(--font-sans);
+}
+.sheet[open]{display:flex;flex-direction:column;animation:sheet-in .22s cubic-bezier(.2,.8,.2,1)}
+.sheet::backdrop{background:rgba(12,14,18,.38)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h);padding:0 1rem 0 1.25rem;border-bottom:1px solid var(--line);flex:none}
+.sheet-title{font:650 .72rem/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-subtle);margin:0}
+.sheet-body{overflow-y:auto;padding:1rem .75rem 2rem;overscroll-behavior:contain}
+.sheet .toc-list a{font-size:.95rem;padding:.5rem .75rem}
+.sheet .toc-list ol a{font-size:.88rem;padding:.4rem .75rem}
+@keyframes sheet-in{from{transform:translateX(100%)}to{transform:none}}
+
+/* ---- figure lightbox (JS: <dialog class="lightbox">) ---- */
+.lightbox{
+  position:fixed;inset:0;margin:0;
+  width:100vw;height:100%;max-width:none;max-height:none;
+  padding:0;border:0;background:var(--bg);color:var(--fg);
+}
+.lightbox[open]{display:flex;flex-direction:column}
+.lightbox::backdrop{background:var(--bg)}
+.lightbox-head{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex:none;
+  height:var(--nav-h);padding:0 var(--gutter);border-bottom:1px solid var(--line);
+  font-family:var(--font-sans);
+}
+.lightbox-title{font-size:.95rem;font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lightbox-tools{display:flex;gap:.4rem;flex:none}
+.lightbox-body{flex:1;overflow:auto;padding:1.5rem var(--gutter) 3rem;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.lightbox-body>.fig-body{padding:0;overflow:visible;min-width:min-content;margin:0 auto}
+.lightbox-body .viz-dual>.viz-lg{display:flex}
+.lightbox-body .viz-dual>.viz-sm{display:none}
+.lightbox-body .hc-svg{max-width:none;width:var(--svg-w,100%);margin:0 auto}
+.lightbox[data-fit="yes"] .lightbox-body .hc-svg{width:100%;max-width:100%}
+.lightbox[data-fit="yes"] .lightbox-body>.fig-body{min-width:0}
+.lightbox-caption{max-width:72ch;margin:1.25rem auto 0;font:.9rem/1.55 var(--font-sans);color:var(--fg-muted)}
+
+/* ---- citation preview popover ---- */
+.cite-pop{
+  position:fixed;z-index:80;max-width:min(26rem,calc(100vw - 2rem));
+  padding:.75rem .9rem;border-radius:var(--radius);
+  background:var(--bg-raised);color:var(--fg);border:1px solid var(--line-strong);
+  box-shadow:0 2px 6px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.12);
+  font:.82rem/1.5 var(--font-sans);
+  pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .14s ease,transform .14s ease;
+}
+.cite-pop[data-show]{opacity:1;transform:none}
+.cite-pop-num{display:block;margin-bottom:.25rem;font-size:.7rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-subtle)}
+
+/* highlight the target of an in-page jump */
+:target{scroll-margin-top:calc(var(--nav-h) + 1.25rem)}
+.refs li:target,.sidenote:target{background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:var(--radius-sm)}

@@ -1,0 +1,51 @@
+/* 90-print.css — print and "Save as PDF".
+   Black on white, no chrome, single column, sidenotes as inline footnote text,
+   figures kept whole, URLs printed only inside the reference list. */
+@page{size:auto;margin:18mm 16mm 20mm}
+@media print{
+  :root,:root[data-theme="dark"]{
+    color-scheme:light;
+    --bg:#fff;--bg-raised:#fff;--bg-sunken:#f4f4f4;
+    --fg:#000;--fg-muted:#333;--fg-subtle:#555;
+    --line:#ccc;--line-strong:#999;
+    --accent:#000;--accent-strong:#000;--accent-soft:#f2f2f2;
+    --good-soft:#f2f2f2;--warn-soft:#f2f2f2;--bad-soft:#f2f2f2;--info-soft:#f2f2f2;
+    --code-bg:#f6f6f6;--code-fg:#000;--code-muted:#555;
+    --shadow:none;
+  }
+  html,body{background:#fff!important;color:#000}
+  body{font-size:10.5pt;line-height:1.5}
+  .topbar,.rail,.skip-link,.progress,.copy-btn,.fig-expand,.sheet,.lightbox,.cite-pop,.contents-btn,.theme-btn{display:none!important}
+  .page{display:block}
+  .article{display:block;padding:0}
+  .article>*,.article>section>*{max-width:none;margin-inline:0!important}
+  .article>section{display:block}
+  :is(.article,.article>section)>h2{break-after:avoid;page-break-after:avoid;margin-top:2rem}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  p,li{orphans:3;widows:3}
+  a{color:#000;text-decoration:none}
+  .refs a[href^="http"]::after{content:" <" attr(href) ">";font-size:.85em;color:#444;word-break:break-all}
+  /* sidenotes become inline footnote-style text */
+  .sidenote,.js .sidenote,
+  :is(.article,.article>section)>:is(p,ul>li,ol>li,.section-lead,blockquote) .sidenote{
+    display:inline!important;position:static!important;width:auto!important;transform:none!important;
+    margin:0!important;padding:0!important;border:0!important;background:none!important;
+    font-size:.82em!important;color:#333!important;
+  }
+  .sidenote::before{content:" [Note "!important}
+  .sidenote::after{content:"] "!important}
+  .sidenote-num::after{content:": "}
+  .sidenote-num{margin:0}
+  .marginal{border-left:1px solid #999;padding-left:.8rem}
+  figure,.fig,table,.table-wrap,pre,.callout,.tldr,.stat-grid,.card,.compare,.claim,.pros-cons,.figure-pair,.steps>li,.kv,blockquote,.pullquote{break-inside:avoid;page-break-inside:avoid}
+  .table-wrap,.fig-body,pre{overflow:visible!important}
+  pre{white-space:pre-wrap;word-break:break-word;border:1px solid #ccc}
+  .table-wrap>table{min-width:0}
+  thead{display:table-header-group}
+  tbody tr:hover>*{background:none}
+  .callout,.tldr,.card,.compare,.claim,.pros-cons>div{box-shadow:none;border-color:#bbb}
+  .compare{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))!important}
+  .compare-col.is-featured{background:#f2f2f2}
+  .badge{border-color:#999;color:#000;background:#fff}
+  img,svg{max-width:100%!important}
+}

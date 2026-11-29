@@ -1,0 +1,174 @@
+<section>
+<h2 id="charts">Charts</h2>
+<p><code>&lt;hc-chart&gt;</code> turns a small table into a static SVG chart at build time: nice 1-2-5 ticks, thousands separators, units, zero baselines for bars, direct labels instead of legends wherever they fit, and one highlighted category when you set <code>highlight</code>. Phones get their own layout (vertical bars become horizontal, fewer ticks, labels above bars). Every chart carries an aria summary, hover titles on marks, and its data as a table for screen readers (<code>table="show"</code> makes it visible). The body is CSV-like: first row is the header, cells split on <code>|</code> or <code>,</code>, lines starting with <code>#</code> are comments.</p>
+<p>Inline trends work in prose too: top-rank agreement rose across fine-tuning stages <hc-spark values="0.58,0.61,0.64,0.66,0.69,0.71,0.74" label="Top-rank agreement by stage" /> while calibration error fell <hc-spark values="1.42,1.31,1.27,1.18,1.12,1.06" type="bar" label="W1 / EB by stage" />.</p>
+
+<h3 id="charts-target">Against a threshold: target</h3>
+<p>A bullet chart for benchmark targets. Each row shows the measured value, a target tick, the passing zone shaded, and a status that does not rely on color (✓ meets / ✗ below).</p>
+<hc-chart type="target" title="RADIUS benchmark targets vs. measured (illustrative)" caption="Targets from the G-SED proposal: TRA ≥ 0.72, RC ≥ 0.68, W1 ≤ 1.10·EB (shown as the ratio W1 ÷ EB). Measured values are hypothetical, for illustration only.">
+metric | value | target | direction
+Top-Rank Agreement (TRA) | 0.75 | 0.72 | ≥
+Rank Correlation (RC) | 0.64 | 0.68 | ≥
+Wasserstein-1 ÷ EB (W1) | 1.04 | 1.10 | ≤
+</hc-chart>
+
+<h3 id="charts-dot-log">Across orders of magnitude: dot plot on a log scale</h3>
+<p>When values span several powers of ten, bars hide the small ones. A dot plot with <code>scale="log"</code> keeps every row readable.</p>
+<hc-chart type="dot" scale="log" sort="desc" title="Training data at a glance" caption="SocSci210 and SubPOP counts as reported. Log scale: each gridline is ten times the previous." x="Count (log scale)">
+item | count
+SocSci210 · responses | 2.9M
+SocSci210 · participants | 400,491
+SubPOP · question–response pairs | 70,000
+SubPOP · questions | 3,362
+SocSci210 · experiments | 210
+</hc-chart>
+
+<h3 id="charts-hbar">Comparing categories: hbar</h3>
+<p>The default for categorical comparison, and the right choice whenever category names are long. Values sit at the bar end. Highlight one bar to carry the story.</p>
+<hc-chart type="hbar" sort="desc" unit="%" highlight="G-SED (ours)" title="Share of survey items where the simulated modal answer matches humans" caption="Illustrative numbers on a held-out SubPOP split.">
+method | agreement
+Uniform prior | 31
+Demographic prompting | 52
+Persona fine-tune (SFT only) | 61
+G-SED (ours) | 74
+Human test–retest ceiling | 81
+</hc-chart>
+
+<h3 id="charts-bar">Grouped columns: bar</h3>
+<p>Vertical columns for a few short categories or ordered periods. More series become grouped columns with a legend. Too many or too long categories fall back to <code>hbar</code> automatically.</p>
+<hc-chart type="bar" title="Agreement by survey wave" caption="Two models per wave, illustrative." y="Top-rank agreement">
+wave | Baseline | G-SED
+W1 | 0.58 | 0.69
+W2 | 0.61 | 0.72
+W3 | 0.55 | 0.70
+W4 | 0.60 | 0.75
+</hc-chart>
+
+<h3 id="charts-stacked">Parts of a whole: stacked100</h3>
+<p>Use <code>stacked100</code> for distributions that sum to 100 % (Likert answers, data splits). Segment labels appear only where they fit.</p>
+<hc-chart type="stacked100" title="Answer distribution on “Trust in science” by age group" caption="Simulated respondents, illustrative.">
+group | Disagree | Neutral | Agree
+18–29 | 22 | 31 | 47
+30–44 | 25 | 28 | 47
+45–64 | 33 | 24 | 43
+65+ | 38 | 22 | 40
+</hc-chart>
+
+<h3 id="charts-stacked-v">Stacked totals: stacked, vertical</h3>
+<hc-chart type="stacked" orient="v" title="GPU-hours per fine-tuning stage" caption="Totals on top; segments by run type. Illustrative.">
+stage | Training | Evaluation
+Stage 1 · SFT | 420 | 60
+Stage 2 · Belief update | 610 | 90
+Stage 3 · Stackelberg RL | 980 | 140
+</hc-chart>
+
+<h3 id="charts-line">Change over time: line</h3>
+<p>Series are labeled at the line ends, so no legend is needed on desktop. <code>highlight</code> mutes the other series.</p>
+<hc-chart type="line" title="Validation agreement over training" caption="Three fine-tuning recipes, illustrative." y="Top-rank agreement" x="Training step (thousands)" highlight="3-stage">
+step | SFT only | SFT + belief | 3-stage
+0 | 0.52 | 0.52 | 0.52
+2 | 0.57 | 0.58 | 0.59
+4 | 0.60 | 0.62 | 0.64
+6 | 0.61 | 0.65 | 0.68
+8 | 0.61 | 0.66 | 0.71
+10 | 0.62 | 0.67 | 0.74
+</hc-chart>
+
+<h3 id="charts-area">Single series with area</h3>
+<hc-chart type="line" area="yes" title="Respondents simulated per day" caption="Throughput of the simulator during the pilot, illustrative." y="Respondents">
+day | respondents
+Mon | 12400
+Tue | 18900
+Wed | 22100
+Thu | 21000
+Fri | 26800
+Sat | 9800
+Sun | 7600
+</hc-chart>
+
+<h3 id="charts-scatter">Two measures per item: scatter</h3>
+<p>Points are labeled where labels fit; <code>xref</code>/<code>yref</code> draw reference lines that split the plot into quadrants (here: the two RADIUS targets).</p>
+<hc-chart type="scatter" title="Checkpoints against both targets" caption="Each point is a checkpoint; upper-right quadrant meets both TRA and RC targets. Illustrative." x="Top-Rank Agreement" y="Rank Correlation" xref="0.72" yref="0.68" xref-label="TRA target 0.72" yref-label="RC target 0.68">
+TRA | RC | label | group
+0.61 | 0.55 | ckpt-1 | SFT
+0.66 | 0.60 | ckpt-2 | SFT
+0.69 | 0.66 | ckpt-3 | Belief
+0.71 | 0.70 | ckpt-4 | Belief
+0.74 | 0.67 | ckpt-5 | RL
+0.76 | 0.71 | ckpt-6 | RL
+0.78 | 0.73 | ckpt-7 | RL
+</hc-chart>
+
+<h3 id="charts-dot">Before → after: dot (dumbbell)</h3>
+<p>Columns <code>label, before, after</code>. The hollow dot is the first column, the filled dot the second.</p>
+<hc-chart type="dot" sort="desc" title="Calibration gap closes after belief updates" caption="Wasserstein-1 distance to human answer distributions by subgroup (lower is better). Illustrative." x="W1 distance">
+subgroup | Before | After
+Rural, 65+ | 0.41 | 0.22
+Urban, 18–29 | 0.30 | 0.19
+Low income | 0.36 | 0.21
+College graduates | 0.21 | 0.15
+Non-native speakers | 0.44 | 0.31
+</hc-chart>
+
+<h3 id="charts-slope">Two time points: slope</h3>
+<hc-chart type="slope" color="change" title="SFT vs. full pipeline, per metric" caption="Lines rising left to right improved. Illustrative.">
+metric | SFT only | Full pipeline
+TRA | 0.62 | 0.74
+RC | 0.58 | 0.70
+Coverage | 0.81 | 0.79
+Consistency | 0.66 | 0.77
+</hc-chart>
+
+<h3 id="charts-waterfall">Contributions: waterfall</h3>
+<p>First row is the starting total; following rows are changes; a row with value <code>total</code> shows the running sum.</p>
+<hc-chart type="waterfall" title="Where the TRA gain comes from" caption="Ablation, adding one component at a time. Illustrative.">
+step | ΔTRA
+Base model | 0.52
+Persona SFT | 0.09
+Belief update | 0.07
+Stackelberg RL | 0.08
+Remove dedup | -0.02
+Final | total
+</hc-chart>
+
+<h3 id="charts-heatmap">Matrix: heatmap</h3>
+<hc-chart type="heatmap" title="Agreement by subgroup and topic" caption="One hue, light to dark; values in cells. Illustrative.">
+subgroup | Economy | Health | Science | Immigration | Climate
+18–29 | 0.71 | 0.68 | 0.77 | 0.62 | 0.74
+30–44 | 0.73 | 0.70 | 0.75 | 0.60 | 0.69
+45–64 | 0.69 | 0.72 | 0.70 | 0.55 | 0.63
+65+ | 0.66 | 0.74 | 0.64 | 0.51 | 0.58
+</hc-chart>
+
+<h3 id="charts-histogram">Distribution: histogram</h3>
+<hc-chart type="histogram" title="Per-question W1 distance" caption="3,362 SubPOP questions summarized as 60 sampled values, illustrative." x="W1 distance">
+w1
+0.08 0.11 0.12 0.13 0.14 0.15 0.15 0.16 0.17 0.17 0.18 0.18 0.19 0.19 0.2 0.2 0.21 0.21 0.21 0.22
+0.22 0.22 0.23 0.23 0.23 0.24 0.24 0.24 0.25 0.25 0.26 0.26 0.27 0.27 0.28 0.28 0.29 0.3 0.3 0.31
+0.32 0.33 0.33 0.34 0.35 0.36 0.37 0.38 0.4 0.41 0.43 0.45 0.47 0.5 0.53 0.56 0.6 0.64 0.7 0.78
+</hc-chart>
+
+<h3 id="charts-progress">Single value vs. scale: progress</h3>
+<hc-chart type="progress" title="Pilot data collection" caption="Target ticks mark the planned minimum. Illustrative." number="no">
+item | value | max | target
+Experiments replicated | 168 | 210 | 150
+Participants simulated | 312000 | 400491 | 350000
+Questions calibrated | 3362 | 3362 | 3000
+</hc-chart>
+
+<h3 id="charts-donut">Few parts of a whole: donut</h3>
+<p>Only for two to four parts. Bars compare better; the donut is here for the cases where a reader expects one. More than four slices render as <code>hbar</code> with a warning.</p>
+<hc-chart type="donut" title="SubPOP split" caption="70,000 question–response pairs." center-label="pairs">
+split | pairs
+Train | 56000
+Validation | 7000
+Test | 7000
+</hc-chart>
+
+<h3 id="charts-table">Visible data table</h3>
+<hc-chart type="hbar" table="show" title="Answer records per dataset" caption="SocSci210 individual responses vs. SubPOP question–response pairs, as reported. Same numbers below with table=&quot;show&quot;.">
+dataset | records
+SocSci210 (responses) | 2,900,000
+SubPOP (question–response pairs) | 70,000
+</hc-chart>
+</section>

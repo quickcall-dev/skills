@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{LANG}}" class="no-js" data-theme="{{THEME}}" data-theme-default="{{THEME}}" data-accent="{{ACCENT}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="color-scheme" content="light dark">
+<title>{{TITLE}}</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">{{MARK}}</span>
+      <span class="brand-text">
+        <span class="brand-name">{{BRAND}}</span>
+        <span class="brand-meta">{{DOCUMENT_KIND}} <span aria-hidden="true">&middot;</span> {{READING}} min read</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Key sections">{{NAV}}</nav>
+    <div class="topbar-tools">
+      <a class="tool-btn contents-btn" href="#contents" aria-controls="contents">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Contents</span>
+      </a>
+      <button class="tool-btn theme-btn" type="button" hidden aria-label="Color theme: auto">
+        <svg class="i-auto" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>
+        <svg class="i-light" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="i-dark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="theme-label">Auto</span>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+</header>
+<div class="page">
+  <aside class="rail" id="contents" aria-label="Contents">
+    <p class="rail-title">Contents</p>
+    <nav class="toc" aria-label="Table of contents">{{TOC}}</nav>
+    <a class="rail-top" href="#top">Back to top</a>
+  </aside>
+  <main id="top" class="article" tabindex="-1">
+{{CONTENT}}
+  </main>
+</div>
+<script>{{JS}}</script>
+</body>
+</html>

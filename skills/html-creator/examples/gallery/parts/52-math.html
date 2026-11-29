@@ -1,0 +1,76 @@
+<section>
+<h2 id="math">Math and algorithms</h2>
+
+<p>Inline math sits on the text baseline: the regulator picks a policy vector \(\phi\in\Phi\), each agent \(i\) answers with \(\pi_i^*(\phi)\), and beliefs decay at rate \(\lambda_i\in[0,1]\). Fractions such as \(\tfrac{1}{2}\) or \(\frac{\partial L}{\partial w_{ij}}\) stay compact, and convergence is declared once \(|H_t - H_{t-1}| < \epsilon\). See <a href="#eq-stackelberg">Eq. 1</a> for the leader problem and <a href="#eq-belief">Eq. 3</a> for the belief update.</p>
+
+<hc-eq id="eq-stackelberg" label="Stackelberg leader problem">
+\max_{\phi\in\Phi} u_0(\phi,\pi^*(\phi)) \quad \text{s.t.} \quad \sum_{d\in D} \mathrm{cost}(d)\cdot \mathrm{intensity}(d) \le B
+---
+\phi: policy vector chosen by the regulator
+\Phi: feasible policy set
+u_0: regulator utility
+B: total enforcement budget
+</hc-eq>
+
+<hc-eq id="eq-best-response" label="Follower best response">
+\pi_i^*(\phi) \in \arg\max_{\pi_i\in\Pi_i} \mathbb{E}_{M_\phi,\pi}\left[\sum_{t=0}^{\infty}\gamma^t r_{i,t}\right]
+---
+\gamma: discount factor, $0<\gamma<1$
+r_{i,t}: reward of agent $i$ at step $t$
+M_\phi: environment induced by policy $\phi$
+</hc-eq>
+
+<hc-eq id="eq-belief" label="Belief update">
+EB_i(t+1) = (1-\lambda_i)\cdot \operatorname{clip}\left(EB_i(t)\cdot\frac{\phi_{\text{enf}}(t+1)}{\phi_{\text{enf}}(t)} + \alpha\cdot\Delta\phi_{\text{enf}}\cdot(1-d_i),\,0,\,1\right) + \lambda_i\cdot EB_i(0)
+---
+EB_i(t): enforcement belief of agent $i$ at time $t$
+\lambda_i: memory decay rate in [0,1]
+\alpha: sensitivity to enforcement changes
+\phi_{\text{enf}}: enforcement intensity component of $\phi$
+d_i: defiance disposition of agent $i$
+</hc-eq>
+
+<hc-eq id="eq-sft" label="Stage 1 · supervised fine-tuning">
+\mathcal{L}_{\mathrm{SFT}}(\theta) = -\sum_{t=1}^{T}\log P_\theta(y_t\mid y_{<t}, x_{\text{persona}}, x_{\text{question}})
+</hc-eq>
+
+<hc-eq id="eq-dpo" label="Stage 2 · direct preference optimisation">
+\mathcal{L}_{\mathrm{DPO}}(\theta;\theta_{\mathrm{ref}}) = -\mathbb{E}_{(x,y^+,y^-)\sim D}\left[\log\sigma\left(\beta\log\frac{\pi_\theta(y^+\mid x)}{\pi_{\mathrm{ref}}(y^+\mid x)} - \beta\log\frac{\pi_\theta(y^-\mid x)}{\pi_{\mathrm{ref}}(y^-\mid x)}\right)\right]
+---
+\beta: strength of the KL anchor to the reference model
+y^+, y^-: preferred and rejected answers
+\sigma: logistic function
+</hc-eq>
+
+<hc-eq id="eq-cases" label="Piecewise compliance and a transition matrix">
+c_i(t) = \begin{cases} 1 & \text{if } p_{\text{comp}} \ge \tau \\ 0 & \text{otherwise} \end{cases}
+\qquad
+T = \begin{pmatrix} 1-p & p \\ q & 1-q \end{pmatrix}
+</hc-eq>
+
+<hc-eq label="Multi-line derivation" number="(A.1)">
+\nabla_\theta J(\theta) &= \nabla_\theta \sum_{\tau} P(\tau;\theta) R(\tau) \\
+&= \sum_{\tau} P(\tau;\theta)\, \nabla_\theta \log P(\tau;\theta)\, R(\tau) \\
+&\approx \frac{1}{N}\sum_{n=1}^{N} \nabla_\theta \log P(\tau_n;\theta)\, R(\tau_n)
+</hc-eq>
+
+<p>A display formula can also be written straight in prose without numbering:</p>
+\[ \hat{\mu} = \frac{1}{n}\sum_{k=1}^{n} x_k, \qquad \operatorname{Var}(\hat\mu) = \frac{\sigma^2}{n}, \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!} \]
+
+<hc-algo title="Algorithm 1: Inference pipeline (Layer 2)" caption="One simulation step. Invalid model outputs fall back to a deterministic prior so the aggregation in Layer 3 always receives a complete array.">
+Require: Population personas $\{P_1, \ldots, P_N\}$, active policy vector $\phi_t$, questionnaire context $Q$
+Ensure: Collective behavior array $B$ for Layer 3 aggregation
+for each agent $i \in \{1..N\}$ do
+    read belief states EB_i(t), RP_i(t)
+    X_i <- FormatChatML(P_i, $\phi_t$, Q, EB_i(t), RP_i(t))
+    Y_i ~ vLLMInference(X_i, temperature=0.2)    # low temperature keeps answers stable
+    isValid <- JSONSchemaCheck(Y_i)
+    if not isValid then
+        Y_i <- GeneratePriorDeterministic(P_i)    // schema failure: fall back to prior
+    end if
+    extract p_comp, α_risk from Y_i
+    B[i] <- {stance: Y_i.stance_index, p_comp, α_risk}
+end for
+return B
+</hc-algo>
+</section>

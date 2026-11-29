@@ -1,67 +1,44 @@
-# Agent guide for standalone technical HTML
+# Agent guide for html-creator
 
-Use this folder to create findings, plans, architecture briefs, and manuals that open as local HTML files.
+Use this folder to turn research, papers, proposals, findings, plans, and manuals into one standalone HTML file that opens from disk. Read `SKILL.md` first; it has the workflow and the visual picker.
 
 ## Human taste to preserve
 
-The reviewer prefers a deep technical document, not a slide deck. Use a quiet editorial layout. Show architecture with real diagrams. Keep all important objects and tests visible.
+The reader wants dense material made easier, not a slide deck. Calm editorial layout, serif prose, sans apparatus, real diagrams where a picture explains faster than text, every important number and equation visible.
 
-The reviewer rejects these patterns:
+The reviewer rejects:
 
-- many collapsible sections;
-- a weak or oversized navigation bar;
-- dark cards with low-contrast text;
-- empty space that makes the document look shallow;
-- diagrams that exist on disk but are absent from the HTML;
-- incomplete YAML objects;
+- collapsible sections or hidden tabs;
+- diagrams used as decoration, or diagrams on disk but absent from the HTML;
+- invented numbers, or interpretation not marked as such;
+- text that shrinks to fit, page-level horizontal scroll, overlapping labels;
+- dark cards with low-contrast text, thick one-sided accent stripes, decorative gradients;
 - generic headings that do not state the section purpose;
-- an HTML file that depends on an earlier plan to make sense.
-
-## Skills
-
-Use these installed skills when available:
-
-- `doc` for experiment document creation and updates;
-- `asd-ste100` for controlled technical English;
-- `drawio-skill` for editable diagrams and validation;
-- `design-taste-frontend` for responsive layout and browser QA.
-
-Read `SKILL.md` before work. Read `references/human-taste.md` before visual changes.
+- a file that depends on another document to make sense.
 
 ## Build and check
 
 ```bash
 uv run --no-project python scripts/create_document.py \
-  --meta examples/source/document.json \
-  --content examples/source/content.html \
-  --out /tmp/standalone-architecture.html \
-  --inline-svg
-
-uv run --no-project python scripts/check_document.py \
-  /tmp/standalone-architecture.html
+  --meta meta.json --content content.html --out out/doc.html --strict
+uv run --no-project python scripts/check_document.py out/doc.html
+uv run --no-project --with playwright python scripts/qa_browser.py out/doc.html --dark
 ```
 
-Open the generated file through a local HTTP server for visual QA. Verify widths of 1440, 1024, 768, and 390 px.
+Open the screenshots `qa_browser.py` writes and look at them. Rebuild the gallery after changing CSS or a directive:
 
-## Standalone definition
+```bash
+cat examples/gallery/parts/*.html > /tmp/gallery-content.html
+uv run --no-project python scripts/create_document.py --meta examples/gallery/meta.json \
+  --content /tmp/gallery-content.html --out examples/gallery/gallery.html --strict
+```
 
-The output is standalone in two ways:
+## Extending
 
-1. Content standalone: the file states its authority, scope, vocabulary, inputs, outputs, failures, tests, and completion gate.
-2. File standalone: the output contains its CSS, JavaScript, and SVG diagrams. It has no CDN dependency.
-
-Editable `.drawio` links can remain external because they are authoring sources, not runtime dependencies.
+- New directive: add `scripts/hc/<module>.py` with `render(attrs, body, ctx) -> str`, register it in `scripts/hc/__init__.py`, style it in `assets/css/5x-<module>.css` using tokens and the SVG vocabulary in `40-viz-common.css`, document it in `references/directives/`, demo it in `examples/gallery/parts/`.
+- New CSS component: `assets/css/30-components.css` + `references/components.md`.
+- Never hard-code colors; never rename tokens in `00-tokens.css` or classes in `40-viz-common.css`.
 
 ## Completion gate
 
-Do not call the document complete until:
-
-- all local anchors resolve;
-- all diagrams render;
-- no browser console errors exist;
-- no horizontal page overflow exists at 390 px;
-- the body text remains at least 15 px;
-- tables scroll inside their containers;
-- every visible section has a useful heading;
-- the result is readable with JavaScript disabled.
-
+Do not call a document complete until `--strict` builds clean, `check_document.py` passes, `qa_browser.py --dark` is `[ok]` at all widths, you have looked at the 1440 and 390 screenshots, and every equation, number, and reference matches the source.

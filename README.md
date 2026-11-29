@@ -106,11 +106,11 @@ npx skills add quickcall-dev/skills --skill technical-manual
 ### Documents & Diagrams
 
 <details>
-<summary><b>html-creator</b> — standalone technical HTML documents</summary>
+<summary><b>html-creator</b> — research and technical documents as one standalone HTML file</summary>
 
-Build findings, plans, architecture briefs, and manuals as one local HTML file: embedded diagrams, glossary, complete object contracts, failure states, test gates, and print support.
+Turn papers, proposals, specs, and long Markdown notes into one offline, responsive HTML reading document. Built-in visual toolkit: auto-layout flowcharts, sequence/cycle/tree/quadrant/Venn diagrams, 14 chart types and sparklines, typeset math (TeX → MathML), pseudocode, comparisons, layer stacks, citations with previews, sidenotes, contents rail, light/dark themes, and print. Ships a static checker and a headless-browser QA script (4 widths, light/dark, overflow, tiny text, label overlaps).
 
-**Use when:** writing an architecture plan, findings doc, or technical manual that must open from disk, stand alone without earlier context, and stay readable from phone to print.
+**Use when:** dense research is hard to consume, or a findings doc, architecture brief, or technical manual must open from disk and read well from phone to print.
 
 ```bash
 npx skills add quickcall-dev/skills --skill html-creator
